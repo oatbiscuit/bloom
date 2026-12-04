@@ -1,7 +1,7 @@
 name: Update Translations
 
 on:
-  push:
+  pull_request:
     branches: [ "main" ]
     paths:
       - "src/**"
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: ${{ github.head_ref }}
 
       - name: Install gettext
         run: |
