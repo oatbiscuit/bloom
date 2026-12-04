@@ -562,4 +562,57 @@ public class Bloom.Database : GLib.Object {
         }
         return years;
     }
+
+    public void start_pregnancy (string start_date, string due_date) {
+        string query = """
+            INSERT INTO pregnancy (start_date, due_date, is_active)
+            VALUES (?, ?, 1)
+            ON CONFLICT(start_date) DO UPDATE SET due_date = excluded.due_date, is_active = 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, start_date);
+        stmt.bind_text (2, due_date);
+        stmt.step ();
+    }
+
+    public void end_pregnancy (string outcome) {
+        string today = new GLib.DateTime.now_local ().format ("%Y-%m-%d");
+        string query = """
+            UPDATE pregnancy
+            SET is_active = 0, ended_at = ?, outcome = ?
+            WHERE is_active = 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, today);
+        stmt.bind_text (2, outcome);
+        stmt.step ();
+    }
+
+    public Gee.HashMap<string, string>? get_active_pregnancy () {
+        string query = """
+            SELECT start_date, due_date
+            FROM pregnancy
+            WHERE is_active = 1
+            ORDER BY id DESC
+            LIMIT 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return null;
+        if (stmt.step () == Sqlite.ROW) {
+            var result = new Gee.HashMap<string, string> ();
+            result.set ("start_date", stmt.column_text (0));
+            result.set ("due_date", stmt.column_text (1));
+            return result;
+        }
+        return null;
+    }
+
+    public bool has_active_pregnancy () {
+        return get_active_pregnancy () != null;
+    }
 }
