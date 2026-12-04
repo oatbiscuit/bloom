@@ -24,7 +24,7 @@ public class Bloom.Database : GLib.Object {
     private Sqlite.Database db;
     public string db_path { get; private set; }
 
-    private const int CURRENT_DB_VERSION = 1;
+    private const int CURRENT_DB_VERSION = 2;
 
     public static Bloom.Database get_instance () {
         if (instance == null) {
@@ -72,14 +72,25 @@ public class Bloom.Database : GLib.Object {
         """;
         db.exec (query, null, null);
 
+        string pregnancy_query = """
+            CREATE TABLE IF NOT EXISTS pregnancy (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                start_date TEXT NOT NULL UNIQUE,
+                due_date TEXT NOT NULL,
+                is_active INTEGER DEFAULT 1,
+                ended_at TEXT DEFAULT '',
+                outcome TEXT DEFAULT ''
+            );
+        """;
+        db.exec (pregnancy_query, null, null);
+
         int current_version = get_user_version ();
         message ("Database version: %i", current_version);
 
-        // if (current_version < 2) {
-            // db.exec ("ALTER TABLE day_logs ADD COLUMN temperature REAL DEFAULT 0.0;", null, null);
-            // set_user_version (2);
-            // message ("Database upgraded to version 2");
-        // }
+        if (current_version < 2) {
+            set_user_version (2);
+            message ("Database upgraded to version 2");
+        }
     }
 
     public void save_log (string date, string column, int value) {
