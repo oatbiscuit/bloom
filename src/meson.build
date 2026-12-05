@@ -5,6 +5,7 @@ sources = [
   'database.vala',
   'day_dialog.vala',
   'preferences.vala',
+  'pregnancy_engine.vala',
   'window.vala',
 ]
 
