@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 11:04+0000\n"
+"POT-Creation-Date: 2026-12-06 13:54+0000\n"
 "Last-Translator: Automatically generated\n"
 
 #: data/io.github.oatbiscuit.bloom.desktop.in:2
@@ -632,6 +632,26 @@ msgstr ""
 
 #: src/preferences.vala:181
 msgid "All your data has been successfully removed."
+msgstr ""
+
+#: src/pregnancy_engine.vala:58
+msgid "Not started"
+msgstr ""
+
+#: src/pregnancy_engine.vala:59
+msgid "First Trimester"
+msgstr ""
+
+#: src/pregnancy_engine.vala:60
+msgid "Second Trimester"
+msgstr ""
+
+#: src/pregnancy_engine.vala:61
+msgid "Third Trimester"
+msgstr ""
+
+#: src/pregnancy_engine.vala:63
+msgid "Post-term"
 msgstr ""
 
 #: src/shortcuts-dialog.blp:6
