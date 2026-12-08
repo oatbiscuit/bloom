@@ -138,6 +138,34 @@ template $BloomWindow : Adw.ApplicationWindow {
                     margin-end: 12;
                     margin-bottom: 12;
                   }
+
+                  Box {
+                    orientation: horizontal;
+                    spacing: 12;
+                    halign: center;
+                    margin-bottom: 12;
+
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "period_color"] }
+                      Label { label: _("Period"); styles ["caption", "dim-label"] }
+                    }
+
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "ovulation_color"] }
+                      Label { label: _("Ovulation"); styles ["caption", "dim-label"] }
+                    }
+
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "preg_end_color"] }
+                      Label { label: _("Pregnancy End"); styles ["caption", "dim-label"] }
+                    }
+                  }
                 }
                          
                 Adw.PreferencesGroup {

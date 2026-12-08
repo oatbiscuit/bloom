@@ -357,6 +357,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
         var predicted_periods = engine.get_predicted_periods (current_month);
         var predicted_ovulations = engine.get_predicted_ovulation (current_month);
+        var pregnancy_ends = db.get_pregnancy_end_dates ();
 
         var day = grid_start;
         for (int row = 1; row <= 6; row++) {
@@ -372,6 +373,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
                 var date_string = day.format ("%Y-%m-%d");
                 bool is_actual_period = is_period_day (day);
+                bool is_pregnancy_end = pregnancy_ends.contains (date_string);
                 var tooltip_lines = new Gee.ArrayList<string> ();
                 tooltip_lines.add (day.format ("%B %d, %Y"));
 
@@ -390,6 +392,11 @@ public class Bloom.Window : Adw.ApplicationWindow {
                 if (predicted_ovulations.contains (date_string)) {
                     btn.add_css_class ("ovulation_day");
                     tooltip_lines.add (_("Predicted Ovulation"));
+                }
+
+                if (is_pregnancy_end) {
+                    btn.add_css_class ("pregnancy_end_day");
+                    tooltip_lines.add (_("Pregnancy Ended"));
                 }
 
                 if (is_today (day)) {
@@ -685,6 +692,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
         var period_data = db.get_year_period_days (year);
         var ovulation_data = db.get_year_ovulation_days (year);
+        var pregnancy_ends = db.get_pregnancy_end_dates ();
 
         int num_cols = 53; 
         int spacing = 2; 
@@ -734,8 +742,11 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
             bool is_period = period_data.has_key (date_str);
             bool is_ovulation = ovulation_data.has_key (date_str);
+            bool is_pregnancy_end = pregnancy_ends.contains (date_str);
 
-            if (is_period) {
+            if (is_pregnancy_end) {
+                cr.set_source_rgb (0.2000, 0.8196, 0.4784);
+            } else if (is_period) {
                 cr.set_source_rgb (0.88, 0.11, 0.14);
             } else if (is_ovulation) {
                 cr.set_source_rgb (0.56, 0.25, 0.67);

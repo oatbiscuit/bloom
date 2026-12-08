@@ -636,7 +636,8 @@ public class Bloom.Database : GLib.Object {
         string query = """
             SELECT start_date, ended_at, is_active
             FROM pregnancy
-            ORDER BY start_date ASC;""";
+            ORDER BY start_date ASC;
+        """;
         Sqlite.Statement stmt;
 
         if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
@@ -649,6 +650,25 @@ public class Bloom.Database : GLib.Object {
             }
         }
         return list;
+    }
+
+    public Gee.ArrayList<string> get_pregnancy_end_dates () {
+        var dates = new Gee.ArrayList<string> ();
+        string query = """
+            SELECT ended_at
+            FROM pregnancy
+            WHERE is_active = 0
+            AND ended_at != ''
+            ORDER BY ended_at ASC;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                dates.add (stmt.column_text (0));
+            }
+        }
+        return dates;
     }
 
     public void delete_pregnancy_record (string start_date) {

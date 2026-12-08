@@ -56,3 +56,21 @@
 .calendar_grid button.ovulation_day:hover {
     background-color: alpha(#9141ac, 0.35);
 }
+
+.calendar_grid button.pregnancy_end_day {
+    background-color: alpha(#33d17a, 0.2);
+    color: #33d17a;
+    border-radius: 50%;
+}
+
+.period_color {
+  color: #e01b24;
+}
+
+.ovulation_color {
+  color: #8F40AB;
+}
+
+.preg_end_color {
+  color: #33d17a;
+}
