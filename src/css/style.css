@@ -63,6 +63,16 @@
     border-radius: 50%;
 }
 
+.calendar_grid button.today,
+.calendar_grid button.period_day.today,
+.calendar_grid button.predicted_period_day.today {
+    border: 2px solid currentColor;
+    color: @accent_color;
+    outline-offset: -4px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
 .period_color {
   color: #e01b24;
 }

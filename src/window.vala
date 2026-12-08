@@ -417,9 +417,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
     private bool is_today (GLib.DateTime d) {
         var now = new GLib.DateTime.now_local ();
-        return d.get_year () == now.get_year ()
-            && d.get_month () == now.get_month ()
-            && d.get_day_of_month () == now.get_day_of_month ();
+        return d.format ("%Y-%m-%d") == now.format ("%Y-%m-%d");
     }
 
     private bool is_period_day (GLib.DateTime d) {
