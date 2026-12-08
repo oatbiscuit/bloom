@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:11+0000\n"
+"POT-Creation-Date: 2026-12-08 19:39+0000\n"
 "Last-Translator: Automatically generated\n"
 
 #: data/io.github.oatbiscuit.bloom.desktop.in:2
@@ -105,6 +105,10 @@ msgid "View and search your daily notes"
 msgstr ""
 
 #: data/io.github.oatbiscuit.bloom.metainfo.xml.in:77
+msgid "Track your pregnancy"
+msgstr ""
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:81
 msgid "Change default settings and import/export data"
 msgstr ""
 
