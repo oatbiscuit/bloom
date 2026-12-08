@@ -577,8 +577,7 @@ public class Bloom.Database : GLib.Object {
         stmt.step ();
     }
 
-    public void end_pregnancy (string outcome) {
-        string today = new GLib.DateTime.now_local ().format ("%Y-%m-%d");
+    public void end_pregnancy (string end_date, string outcome) {
         string query = """
             UPDATE pregnancy
             SET is_active = 0, ended_at = ?, outcome = ?
@@ -587,7 +586,7 @@ public class Bloom.Database : GLib.Object {
         Sqlite.Statement stmt;
 
         if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
-        stmt.bind_text (1, today);
+        stmt.bind_text (1, end_date);
         stmt.bind_text (2, outcome);
         stmt.step ();
     }
@@ -610,6 +609,34 @@ public class Bloom.Database : GLib.Object {
             return result;
         }
         return null;
+    }
+
+    public Gee.ArrayList<Gee.HashMap<string, string>> get_pregnancy_history () {
+        var history = new Gee.ArrayList<Gee.HashMap<string, string>> ();
+        string query = """
+            SELECT start_date, ended_at
+            FROM pregnancy
+            WHERE is_active = 0
+            ORDER BY ended_at DESC;""";
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                var record = new Gee.HashMap<string, string> ();
+                record.set ("start_date", stmt.column_text (0));
+                record.set ("ended_at", stmt.column_text (1));
+                history.add (record);
+            }
+        }
+        return history;
+    }
+
+    public void delete_pregnancy_record (string start_date) {
+        string query = "DELETE FROM pregnancy WHERE start_date = ?;";
+        Sqlite.Statement stmt;
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, start_date);
+        stmt.step ();
     }
 
     public bool has_active_pregnancy () {

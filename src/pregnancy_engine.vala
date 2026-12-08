@@ -25,20 +25,6 @@ public class Bloom.PregnancyEngine : GLib.Object {
         this.db = Bloom.Database.get_instance ();
     }
 
-    public int get_gestational_week (GLib.DateTime today) {
-        var pregnancy = db.get_active_pregnancy ();
-        if (pregnancy == null) return 0;
-
-        var start = new GLib.DateTime.from_iso8601 (pregnancy["start_date"] + "T00:00:00Z", null);
-        var start_midnight = new GLib.DateTime.local (
-            start.get_year (), start.get_month (), start.get_day_of_month (), 0, 0, 0);
-        var today_midnight = new GLib.DateTime.local (
-            today.get_year (), today.get_month (), today.get_day_of_month (), 0, 0, 0);
-
-        int days = (int) (today_midnight.difference (start_midnight) / TimeSpan.DAY);
-        return days / 7;
-    }
-
     public int get_gestational_day (GLib.DateTime today) {
         var p = db.get_active_pregnancy ();
         if (p == null) return 0;
@@ -53,7 +39,8 @@ public class Bloom.PregnancyEngine : GLib.Object {
     }
 
     public string get_trimester_label (GLib.DateTime today) {
-        int week = get_gestational_week (today);
+        int days = get_gestational_day (today);
+        int week = days / 7;
 
         if (week < 0) return _("Not started");
         if (week <= 13) return _("First Trimester");
@@ -76,7 +63,7 @@ public class Bloom.PregnancyEngine : GLib.Object {
         return (int) (due_midnight.difference (today_midnight) / TimeSpan.DAY);
     }
 
-    public static GLib.DateTime calculate_due_date (GLib.DateTime lmp) {
+    public GLib.DateTime calculate_due_date (GLib.DateTime lmp) {
         return lmp.add_days (280);
     }
 }

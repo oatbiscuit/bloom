@@ -53,16 +53,32 @@ public class Bloom.Window : Adw.ApplicationWindow {
     [GtkChild] private unowned Adw.StatusPage empty_page;
     [GtkChild] private unowned Adw.PreferencesGroup notes_group;
 
+    [GtkChild] private unowned Adw.StatusPage preg_empty_page;
+    [GtkChild] private unowned Gtk.Button start_preg_btn;
+    [GtkChild] private unowned Gtk.Box preg_active_box;
+    [GtkChild] private unowned Adw.ActionRow lmp_row;
+    [GtkChild] private unowned Adw.ActionRow gestational_age_row;
+    [GtkChild] private unowned Adw.ActionRow trimester_row;
+    [GtkChild] private unowned Adw.ActionRow due_date_row;
+    [GtkChild] private unowned Adw.ActionRow days_until_due_row;
+    [GtkChild] private unowned Gtk.Button edit_lmp_btn;
+    [GtkChild] private unowned Gtk.Button end_preg_btn;
+    [GtkChild] private unowned Adw.PreferencesGroup preg_history_group;
+
     private GLib.DateTime current_month;
     private Bloom.Database db;
     private Bloom.CycleEngine engine;
+    private Bloom.PregnancyEngine preg_engine;
     private GLib.Settings settings;
     private string? active_start_date = null;
     private string? active_end_date = null;
 
+    private Gee.ArrayList<Adw.ActionRow> history_rows = new Gee.ArrayList<Adw.ActionRow> ();
+
     construct {
         db = Bloom.Database.get_instance();
         engine = new Bloom.CycleEngine ();
+        preg_engine = new Bloom.PregnancyEngine ();
         this.settings = new GLib.Settings ("io.github.oatbiscuit.bloom");
 
         view_switcher.stack = view_stack;
@@ -72,6 +88,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
         view_stack.notify["visible-child"].connect (() => {
             bool is_calendar = (view_stack.visible_child_name == "calendar");
             bool is_notes = (view_stack.visible_child_name == "notes");
+            bool is_pregnancy = (view_stack.visible_child_name == "pregnancy");
 
             prev_month_btn.visible = is_calendar;
             next_month_btn.visible = is_calendar;
@@ -82,6 +99,8 @@ public class Bloom.Window : Adw.ApplicationWindow {
                 update_insights ();
             } else if (is_notes) {
                 update_notes_view (search_notes_entry.text);
+            } else if (is_pregnancy) {
+                update_pregnancy_view ();
             }
         });
         
@@ -151,6 +170,116 @@ public class Bloom.Window : Adw.ApplicationWindow {
         });
 
         current_month = new GLib.DateTime.now_local ();
+
+        start_preg_btn.clicked.connect (() => {
+            var starts = engine.get_cycle_start_dates ();
+
+            if (starts.size == 0) {
+                var toast = new Adw.Toast (_("Please log a period on the calendar first to calculate a due date."));
+                toast_overlay.add_toast (toast);
+                return;
+            }
+
+            var lmp = starts.last ();
+            var due_date = preg_engine.calculate_due_date (lmp);
+
+            db.start_pregnancy (lmp.format ("%Y-%m-%d"), due_date.format ("%Y-%m-%d"));
+            update_pregnancy_view ();
+            update_cycle_info ();
+        });
+
+        edit_lmp_btn.clicked.connect (() => {
+            var preg = db.get_active_pregnancy ();
+            if (preg == null) return;
+
+            var dialog = new Adw.Dialog ();
+            dialog.title = _("Adjust LMP Date");
+            dialog.content_width = 360;
+
+            var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12);
+            box.margin_top = box.margin_bottom = 16;
+            box.margin_start = box.margin_end = 16;
+
+            var label = new Gtk.Label (_("Select the first day of your last menstrual period:"));
+            label.wrap = true;
+            label.xalign = 0;
+
+            var calendar = new Gtk.Calendar ();
+
+            var lmp = new GLib.DateTime.from_iso8601 (preg["start_date"] + "T00:00:00Z", null);
+            calendar.date = lmp;
+
+            var save_btn = new Gtk.Button.with_label (_("Save Changes"));
+            save_btn.add_css_class ("suggested-action");
+
+            save_btn.clicked.connect (() => {
+                var new_lmp = calendar.get_date ();
+                var new_due = preg_engine.calculate_due_date (new_lmp);
+
+                db.start_pregnancy (new_lmp.format ("%Y-%m-%d"), new_due.format ("%Y-%m-%d"));
+
+                dialog.close ();
+                update_pregnancy_view ();
+            });
+
+            box.append (label);
+            box.append (calendar);
+            box.append (save_btn);
+
+            dialog.child = box;
+            dialog.present (this);
+        });
+
+        end_preg_btn.clicked.connect (() => {
+            var dialog = new Adw.Dialog ();
+            dialog.title = _("End Pregnancy");
+            dialog.content_width = 360;
+
+            var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12);
+            box.margin_top = box.margin_bottom = 16;
+            box.margin_start = box.margin_end = 16;
+
+            var label = new Gtk.Label (_("Select the date the pregnancy ended:"));
+            label.wrap = true;
+            label.xalign = 0;
+
+            var calendar = new Gtk.Calendar ();
+            var today = new GLib.DateTime.now_local ();
+
+            calendar.date = today;
+
+            var end_btn = new Gtk.Button.with_label (_("End Pregnancy"));
+            end_btn.add_css_class ("destructive-action");
+
+            end_btn.clicked.connect (() => {
+                var selected_date = calendar.get_date ();
+                var now = new GLib.DateTime.now_local ();
+                var date_str = selected_date.format ("%Y-%m-%d");
+
+                if (selected_date.compare (now) > 0) {
+                    var toast = new Adw.Toast (_("End date cannot be in the future."));
+                    toast_overlay.add_toast (toast);
+                    return;
+                }
+
+                db.end_pregnancy (date_str, "completed");
+
+                dialog.close ();
+                update_pregnancy_view ();
+                rebuild_grid ();
+
+                var toast = new Adw.Toast (_("Pregnancy marked as ended."));
+                toast_overlay.add_toast (toast);
+            });
+
+            box.append (label);
+            box.append (calendar);
+            box.append (end_btn);
+
+            dialog.child = box;
+            dialog.present (this);
+        });
+
         rebuild_grid ();
     }
 
@@ -165,6 +294,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
             { "switch-calendar", this.on_switch_calendar_action },
             { "switch-insights", this.on_switch_insights_action },
             { "switch-notes", this.on_switch_notes_action },
+            { "switch-pregnancy", this.on_switch_pregnancy_action },
         };
         this.add_action_entries (win_actions, this);
 
@@ -175,6 +305,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
         this.application.set_accels_for_action ("win.switch-calendar", { "<primary>1" });
         this.application.set_accels_for_action ("win.switch-insights", { "<primary>2" });
         this.application.set_accels_for_action ("win.switch-notes", { "<primary>3" });
+        this.application.set_accels_for_action ("win.switch-pregnancy", { "<primary>4" });
     }
 
     public void rebuild_grid () {
@@ -296,6 +427,13 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
     private void update_cycle_info () {
         var today = new GLib.DateTime.now_local ();
+
+        if (db.has_active_pregnancy ()) {
+            cycle_day_row.subtitle = _("Currently Pregnant");
+            next_period_row.subtitle = _("Tracking paused");
+            return;
+        }
+
         int cycle_day = engine.get_current_cycle_day (today);
         var next_period = engine.get_next_period_date ();
 
@@ -518,6 +656,10 @@ public class Bloom.Window : Adw.ApplicationWindow {
         view_stack.visible_child_name = "notes";
     }
 
+    private void on_switch_pregnancy_action () {
+        view_stack.visible_child_name = "pregnancy";
+    }
+
     private string get_cycle_phase (int cycle_day, int period_length, int cycle_length, int luteal_length) {
         int ovulation_day = cycle_length - luteal_length;
 
@@ -616,6 +758,106 @@ public class Bloom.Window : Adw.ApplicationWindow {
                 double dot_radius = cell_size * 0.2;
                 cr.arc (x + cell_size / 2.0, y + cell_size / 2.0, dot_radius, 0, 2 * Math.PI);
                 cr.fill ();
+            }
+        }
+    }
+
+    private void update_pregnancy_view () {
+        var preg = db.get_active_pregnancy ();
+
+        if (preg == null) {
+            preg_empty_page.visible = true;
+            preg_active_box.visible = false;
+        } else {
+            preg_empty_page.visible = false;
+            preg_active_box.visible = true;
+
+            var today = new GLib.DateTime.now_local ();
+
+            var lmp = new GLib.DateTime.from_iso8601 (preg["start_date"] + "T00:00:00Z", null);
+            lmp_row.subtitle = lmp.format ("%B %e, %Y");
+
+            int total_days = preg_engine.get_gestational_day (today);
+            int week = total_days / 7;
+            int day = total_days % 7;
+            int days_until = preg_engine.get_days_until (today);
+
+            gestational_age_row.subtitle = _(@"$week weeks, $day days");
+            trimester_row.subtitle = preg_engine.get_trimester_label (today);
+
+            var due = new GLib.DateTime.from_iso8601 (preg["due_date"] + "T00:00:00Z", null);
+            due_date_row.subtitle = due.format ("%B %e, %Y");
+
+            if (days_until > 0) {
+                days_until_due_row.subtitle = _(@"$days_until days");
+            } else if (days_until == 0) {
+                days_until_due_row.subtitle = _("Today!");
+            } else {
+                days_until_due_row.subtitle = _(@"$((-days_until)) days past due");
+            }
+        }
+
+        foreach (var row in history_rows) {
+            preg_history_group.remove (row);
+        }
+        history_rows.clear ();
+
+        var history = db.get_pregnancy_history ();
+
+        if (history.size == 0) {
+            preg_history_group.visible = false;
+        } else {
+            preg_history_group.visible = true;
+
+            foreach (var record in history) {
+                var start = new GLib.DateTime.from_iso8601 (record["start_date"] + "T00:00:00Z", null);
+                var end = new GLib.DateTime.from_iso8601 (record["ended_at"] + "T00:00:00Z", null);
+
+                var diff = end.difference (start);
+                int total_days = (int) (diff / TimeSpan.DAY);
+                int weeks = total_days / 7;
+                int days = total_days % 7;
+
+                var row = new Adw.ActionRow () {
+                    title = start.format ("%B %e, %Y"),
+                    subtitle = _(@"Ended on ") + end.format ("%B %e, %Y") + _(@" ($weeks weeks, $days days)")
+                };
+
+                var del_btn = new Gtk.Button.from_icon_name ("user-trash-symbolic");
+                del_btn.valign = Gtk.Align.CENTER;
+                del_btn.add_css_class ("flat");
+                del_btn.add_css_class ("destructive-action");
+                del_btn.tooltip_text = _("Delete this record");
+
+                string record_start_date = record["start_date"];
+
+                del_btn.clicked.connect (() => {
+                    var dialog = new Adw.AlertDialog (
+                        _("Delete Pregnancy Record?"),
+                        _("This will permanently remove this record from your history.")
+                    );
+                    dialog.add_response ("cancel", _("Cancel"));
+                    dialog.add_response ("delete", _("Delete"));
+                    dialog.set_response_appearance ("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+                    dialog.set_default_response ("cancel");
+                    dialog.set_close_response ("cancel");
+
+                    dialog.response.connect ((response) => {
+                        if (response == "delete") {
+                            db.delete_pregnancy_record (record_start_date);
+                            update_pregnancy_view ();
+
+                            var toast = new Adw.Toast (_("Record deleted."));
+                            toast_overlay.add_toast (toast);
+                        }
+                    });
+                    dialog.present (this);
+                });
+
+                row.add_suffix (del_btn);
+
+                preg_history_group.add (row);
+                history_rows.add (row);
             }
         }
     }

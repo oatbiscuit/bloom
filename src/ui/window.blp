@@ -276,6 +276,108 @@ template $BloomWindow : Adw.ApplicationWindow {
           };
         }
 
+        Adw.ViewStackPage {
+          name: "pregnancy";
+          title: _("Pregnancy");
+          icon-name: "preferences-system-time-symbolic";
+
+          child: ScrolledWindow {
+            hscrollbar-policy: never;
+            vscrollbar-policy: automatic;
+
+            Adw.Clamp {
+              maximum-size: 800;
+              margin-top: 12;
+              margin-start: 12;
+              margin-end: 12;
+              margin-bottom: 12;
+
+              Box {
+                orientation: vertical;
+                spacing: 24;
+
+                Adw.StatusPage preg_empty_page {
+                  hexpand: true;
+                  vexpand: true;
+                  icon-name: "preferences-system-time-symbolic";
+                  title: _("Pregnancy Tracker");
+                  description: _("Track your pregnancy week by week.");
+
+                  child: Button start_preg_btn {
+                    label: _("Start Pregnancy");
+                    styles ["suggested-action", "pill"]
+                  };
+                }
+
+                Box preg_active_box {
+                  orientation: vertical;
+                  spacing: 24;
+                  visible: false;
+
+                  Adw.PreferencesGroup {
+                    title: _("Pregnancy Details");
+
+                    Adw.ActionRow lmp_row {
+                      title: _("Last Menstrual Period (LMP)");
+                    }
+
+                    Adw.ActionRow gestational_age_row {
+                      title: _("Gestational Age");
+                    }
+
+                    Adw.ActionRow trimester_row {
+                      title: _("Trimester");
+                    }
+
+                    Adw.ActionRow due_date_row {
+                      title: _("Due Date");
+                    }
+
+                    Adw.ActionRow days_until_due_row {
+                      title: _("Days Until Due");
+                    }
+                  }
+
+                  Adw.PreferencesGroup {
+                    title: _("Manage");
+
+                    Adw.ActionRow {
+                      title: _("Adjust LMP Date");
+                      subtitle: _("Update the start date to recalculate your due date");
+                      activatable: true;
+
+                      [suffix]
+                      Button edit_lmp_btn {
+                        icon-name: "document-edit-symbolic";
+                        tooltip-text: _("Adjust LMP Date");
+                        valign: center;
+                      }
+                    }
+
+                    Adw.ActionRow {
+                      title: _("End Pregnancy");
+                      subtitle: _("Mark this pregnancy as ended");
+                      activatable: true;
+
+                      [suffix]
+                      Button end_preg_btn {
+                        icon-name: "window-close-symbolic";
+                        tooltip-text: _("End Pregnancy");
+                        valign: center;
+                        styles ["destructive-action"]
+                      }
+                    }
+                  }
+                }
+                Adw.PreferencesGroup preg_history_group {
+                  title: _("Pregnancy History");
+                  visible: false; // Hidden by default
+                }
+              }
+            }
+          };
+        }
+
       } // end ViewStack
     } // end Box
   } // end ToastOverlay
