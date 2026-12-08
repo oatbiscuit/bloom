@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bloom\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:51+0000\n"
+"POT-Creation-Date: 2026-12-08 18:49+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -182,7 +182,7 @@ msgstr ""
 msgid "Cycle"
 msgstr ""
 
-#: src/ui/day-dialog.blp:29 src/window.vala:384
+#: src/ui/day-dialog.blp:29 src/window.vala:386
 msgid "Period Day"
 msgstr ""
 
@@ -266,7 +266,7 @@ msgstr ""
 msgid "Egg White / Stretchy"
 msgstr ""
 
-#: src/ui/day-dialog.blp:90 src/ui/day-dialog.blp:93 src/ui/window.blp:198
+#: src/ui/day-dialog.blp:90 src/ui/day-dialog.blp:93 src/ui/window.blp:226
 #: src/shortcuts-dialog.blp:32 src/shortcuts-dialog.blp:58
 msgid "Notes"
 msgstr ""
@@ -303,7 +303,7 @@ msgstr ""
 msgid "Cravings"
 msgstr ""
 
-#: src/ui/preferences.blp:5 src/ui/preferences.blp:8 src/ui/window.blp:393
+#: src/ui/preferences.blp:5 src/ui/preferences.blp:8 src/ui/window.blp:421
 #: src/shortcuts-dialog.blp:8
 msgid "Preferences"
 msgstr ""
@@ -429,164 +429,176 @@ msgstr ""
 msgid "Yearly Heatmap"
 msgstr ""
 
-#: src/ui/window.blp:144
+#: src/ui/window.blp:152
+msgid "Period"
+msgstr ""
+
+#: src/ui/window.blp:159 src/window.vala:676
+msgid "Ovulation"
+msgstr ""
+
+#: src/ui/window.blp:166
+msgid "Pregnancy End"
+msgstr ""
+
+#: src/ui/window.blp:172
 msgid "Cycle Overview"
 msgstr ""
 
-#: src/ui/window.blp:147
+#: src/ui/window.blp:175
 msgid "Average Cycle Length"
 msgstr ""
 
-#: src/ui/window.blp:150
+#: src/ui/window.blp:178
 msgid "Median Cycle Length"
 msgstr ""
 
-#: src/ui/window.blp:153
+#: src/ui/window.blp:181
 msgid "Average Period Length"
 msgstr ""
 
-#: src/ui/window.blp:156
+#: src/ui/window.blp:184
 msgid "Median Period Length"
 msgstr ""
 
-#: src/ui/window.blp:161
+#: src/ui/window.blp:189
 msgid "Cycle Health"
 msgstr ""
 
-#: src/ui/window.blp:164
+#: src/ui/window.blp:192
 msgid "Regularity"
 msgstr ""
 
-#: src/ui/window.blp:165
+#: src/ui/window.blp:193
 msgid "Based on your last 6 cycles"
 msgstr ""
 
-#: src/ui/window.blp:168 src/cycle_engine.vala:333 src/window.vala:529
+#: src/ui/window.blp:196 src/cycle_engine.vala:380 src/window.vala:534
 msgid "Not enough data"
 msgstr ""
 
-#: src/ui/window.blp:174
+#: src/ui/window.blp:202
 msgid "All-Time Stats"
 msgstr ""
 
-#: src/ui/window.blp:177
+#: src/ui/window.blp:205
 msgid "All-Time Average Cycle"
 msgstr ""
 
-#: src/ui/window.blp:181
+#: src/ui/window.blp:209
 msgid "All-Time Average Period"
 msgstr ""
 
-#: src/ui/window.blp:186
+#: src/ui/window.blp:214
 msgid "History"
 msgstr ""
 
-#: src/ui/window.blp:188
+#: src/ui/window.blp:216
 msgid "Total Cycles Tracked"
 msgstr ""
 
-#: src/ui/window.blp:218
+#: src/ui/window.blp:246
 msgid "Search your notes…"
 msgstr ""
 
-#: src/ui/window.blp:227 src/window.vala:130
+#: src/ui/window.blp:255 src/window.vala:130
 msgid "Start Date"
 msgstr ""
 
-#: src/ui/window.blp:236 src/window.vala:131
+#: src/ui/window.blp:264 src/window.vala:131
 msgid "End Date"
 msgstr ""
 
-#: src/ui/window.blp:246
+#: src/ui/window.blp:274
 msgid "Clear Date Filters"
 msgstr ""
 
-#: src/ui/window.blp:264 src/window.vala:554
+#: src/ui/window.blp:292 src/window.vala:559
 msgid "No notes yet"
 msgstr ""
 
-#: src/ui/window.blp:265 src/window.vala:555
+#: src/ui/window.blp:293 src/window.vala:560
 msgid "Your notes will appear here. Click a day on the calendar to add a note."
 msgstr ""
 
-#: src/ui/window.blp:269
+#: src/ui/window.blp:297
 msgid "View your notes"
 msgstr ""
 
-#: src/ui/window.blp:281 src/shortcuts-dialog.blp:36
+#: src/ui/window.blp:309 src/shortcuts-dialog.blp:36
 msgid "Pregnancy"
 msgstr ""
 
-#: src/ui/window.blp:303
+#: src/ui/window.blp:331
 msgid "Pregnancy Tracker"
 msgstr ""
 
-#: src/ui/window.blp:304
+#: src/ui/window.blp:332
 msgid "Track your pregnancy week by week."
 msgstr ""
 
-#: src/ui/window.blp:307
+#: src/ui/window.blp:335
 msgid "Start Pregnancy"
 msgstr ""
 
-#: src/ui/window.blp:318
+#: src/ui/window.blp:346
 msgid "Pregnancy Details"
 msgstr ""
 
-#: src/ui/window.blp:321
+#: src/ui/window.blp:349
 msgid "Last Menstrual Period (LMP)"
 msgstr ""
 
-#: src/ui/window.blp:325
+#: src/ui/window.blp:353
 msgid "Gestational Age"
 msgstr ""
 
-#: src/ui/window.blp:329
+#: src/ui/window.blp:357
 msgid "Trimester"
 msgstr ""
 
-#: src/ui/window.blp:333
+#: src/ui/window.blp:361
 msgid "Due Date"
 msgstr ""
 
-#: src/ui/window.blp:337
+#: src/ui/window.blp:365
 msgid "Days Until Due"
 msgstr ""
 
-#: src/ui/window.blp:342
+#: src/ui/window.blp:370
 msgid "Manage"
 msgstr ""
 
-#: src/ui/window.blp:345 src/ui/window.blp:352 src/window.vala:196
+#: src/ui/window.blp:373 src/ui/window.blp:380 src/window.vala:196
 msgid "Adjust LMP Date"
 msgstr ""
 
-#: src/ui/window.blp:346
+#: src/ui/window.blp:374
 msgid "Update the start date to recalculate your due date"
 msgstr ""
 
-#: src/ui/window.blp:358 src/ui/window.blp:365 src/window.vala:235
+#: src/ui/window.blp:386 src/ui/window.blp:393 src/window.vala:235
 #: src/window.vala:251
 msgid "End Pregnancy"
 msgstr ""
 
-#: src/ui/window.blp:359
+#: src/ui/window.blp:387
 msgid "Mark this pregnancy as ended"
 msgstr ""
 
-#: src/ui/window.blp:373
+#: src/ui/window.blp:401
 msgid "Pregnancy History"
 msgstr ""
 
-#: src/ui/window.blp:389 src/shortcuts-dialog.blp:12
+#: src/ui/window.blp:417 src/shortcuts-dialog.blp:12
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: src/ui/window.blp:397
+#: src/ui/window.blp:425
 msgid "About"
 msgstr ""
 
-#: src/ui/window.blp:403 src/shortcuts-dialog.blp:16
+#: src/ui/window.blp:431 src/shortcuts-dialog.blp:16
 msgid "Quit"
 msgstr ""
 
@@ -626,15 +638,15 @@ msgstr ""
 msgid "Your period is predicted to start today."
 msgstr ""
 
-#: src/cycle_engine.vala:341 src/window.vala:508
+#: src/cycle_engine.vala:388 src/window.vala:513
 msgid "Very Regular"
 msgstr ""
 
-#: src/cycle_engine.vala:343 src/window.vala:511
+#: src/cycle_engine.vala:390 src/window.vala:516
 msgid "Regular"
 msgstr ""
 
-#: src/cycle_engine.vala:345 src/window.vala:513
+#: src/cycle_engine.vala:392 src/window.vala:518
 msgid "Irregular"
 msgstr ""
 
@@ -646,7 +658,7 @@ msgstr ""
 msgid "This will permanently erase all data logged for this date."
 msgstr ""
 
-#: src/day_dialog.vala:69 src/preferences.vala:169 src/window.vala:839
+#: src/day_dialog.vala:69 src/preferences.vala:169 src/window.vala:848
 msgid "Cancel"
 msgstr ""
 
@@ -700,7 +712,7 @@ msgid ""
 "cannot be undone."
 msgstr ""
 
-#: src/preferences.vala:170 src/window.vala:840
+#: src/preferences.vala:170 src/window.vala:849
 msgid "Delete"
 msgstr ""
 
@@ -796,103 +808,103 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: src/window.vala:387
+#: src/window.vala:389
 msgid "Predicted Period"
 msgstr ""
 
-#: src/window.vala:392
+#: src/window.vala:394
 msgid "Predicted Ovulation"
 msgstr ""
 
-#: src/window.vala:397
+#: src/window.vala:399
+msgid "Pregnancy Ended"
+msgstr ""
+
+#: src/window.vala:404
 msgid "Today"
 msgstr ""
 
-#: src/window.vala:432
+#: src/window.vala:437
 msgid "Currently Pregnant"
 msgstr ""
 
-#: src/window.vala:433
+#: src/window.vala:438
 msgid "Tracking paused"
 msgstr ""
 
-#: src/window.vala:441
+#: src/window.vala:446
 msgid "No data logged yet"
 msgstr ""
 
-#: src/window.vala:442
+#: src/window.vala:447
 msgid "Log your first period to see predictions"
 msgstr ""
 
-#: src/window.vala:450 src/window.vala:667
+#: src/window.vala:455 src/window.vala:672
 msgid "Menstruation"
 msgstr ""
 
-#: src/window.vala:469
+#: src/window.vala:474
 msgid "Expected. Log it when it starts."
 msgstr ""
 
-#: src/window.vala:471
+#: src/window.vala:476
 msgid "Expected today"
 msgstr ""
 
-#: src/window.vala:476
+#: src/window.vala:481
 msgid "Unknown"
 msgstr ""
 
-#: src/window.vala:522 src/window.vala:523 src/window.vala:524
-#: src/window.vala:525 src/window.vala:526 src/window.vala:527
+#: src/window.vala:527 src/window.vala:528 src/window.vala:529
+#: src/window.vala:530 src/window.vala:531 src/window.vala:532
 msgid "No data yet"
 msgstr ""
 
-#: src/window.vala:528
+#: src/window.vala:533
 msgid "0"
 msgstr ""
 
-#: src/window.vala:551
+#: src/window.vala:556
 msgid "No matching notes"
 msgstr ""
 
-#: src/window.vala:552
+#: src/window.vala:557
 msgid "Try a different search term."
 msgstr ""
 
-#: src/window.vala:601
+#: src/window.vala:606
 msgid "Undo"
 msgstr ""
 
-#: src/window.vala:610
+#: src/window.vala:615
 msgid "Changes reverted"
 msgstr ""
 
-#: src/window.vala:669
+#: src/window.vala:674
 msgid "Follicular"
 msgstr ""
 
-#: src/window.vala:671
-msgid "Ovulation"
-msgstr ""
-
-#: src/window.vala:673
+#: src/window.vala:678
 msgid "Luteal"
 msgstr ""
 
-#: src/window.vala:794
+#: src/window.vala:803
 msgid "Today!"
 msgstr ""
 
-#: src/window.vala:830
+#: src/window.vala:839
 msgid "Delete this record"
 msgstr ""
 
-#: src/window.vala:836
+#: src/window.vala:845
 msgid "Delete Pregnancy Record?"
 msgstr ""
 
-#: src/window.vala:837
+#: src/window.vala:846
 msgid "This will permanently remove this record from your history."
 msgstr ""
 
-#: src/window.vala:850
+#: src/window.vala:859
 msgid "Record deleted."
 msgstr ""
