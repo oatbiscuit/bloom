@@ -9,5 +9,6 @@ src/cycle_engine.vala
 src/database.vala
 src/day_dialog.vala
 src/preferences.vala
+src/pregnancy_engine.vala
 src/shortcuts-dialog.blp
 src/window.vala

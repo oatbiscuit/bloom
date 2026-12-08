@@ -24,7 +24,7 @@ public class Bloom.Database : GLib.Object {
     private Sqlite.Database db;
     public string db_path { get; private set; }
 
-    private const int CURRENT_DB_VERSION = 1;
+    private const int CURRENT_DB_VERSION = 2;
 
     public static Bloom.Database get_instance () {
         if (instance == null) {
@@ -72,14 +72,25 @@ public class Bloom.Database : GLib.Object {
         """;
         db.exec (query, null, null);
 
+        string pregnancy_query = """
+            CREATE TABLE IF NOT EXISTS pregnancy (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                start_date TEXT NOT NULL UNIQUE,
+                due_date TEXT NOT NULL,
+                is_active INTEGER DEFAULT 1,
+                ended_at TEXT DEFAULT '',
+                outcome TEXT DEFAULT ''
+            );
+        """;
+        db.exec (pregnancy_query, null, null);
+
         int current_version = get_user_version ();
         message ("Database version: %i", current_version);
 
-        // if (current_version < 2) {
-            // db.exec ("ALTER TABLE day_logs ADD COLUMN temperature REAL DEFAULT 0.0;", null, null);
-            // set_user_version (2);
-            // message ("Database upgraded to version 2");
-        // }
+        if (current_version < 2) {
+            set_user_version (2);
+            message ("Database upgraded to version 2");
+        }
     }
 
     public void save_log (string date, string column, int value) {
@@ -550,5 +561,125 @@ public class Bloom.Database : GLib.Object {
             years.add (current_year);
         }
         return years;
+    }
+
+    public void start_pregnancy (string start_date, string due_date) {
+        string query = """
+            INSERT INTO pregnancy (start_date, due_date, is_active)
+            VALUES (?, ?, 1)
+            ON CONFLICT(start_date) DO UPDATE SET due_date = excluded.due_date, is_active = 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, start_date);
+        stmt.bind_text (2, due_date);
+        stmt.step ();
+    }
+
+    public void end_pregnancy (string end_date, string outcome) {
+        string query = """
+            UPDATE pregnancy
+            SET is_active = 0, ended_at = ?, outcome = ?
+            WHERE is_active = 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, end_date);
+        stmt.bind_text (2, outcome);
+        stmt.step ();
+    }
+
+    public Gee.HashMap<string, string>? get_active_pregnancy () {
+        string query = """
+            SELECT start_date, due_date
+            FROM pregnancy
+            WHERE is_active = 1
+            ORDER BY id DESC
+            LIMIT 1;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return null;
+        if (stmt.step () == Sqlite.ROW) {
+            var result = new Gee.HashMap<string, string> ();
+            result.set ("start_date", stmt.column_text (0));
+            result.set ("due_date", stmt.column_text (1));
+            return result;
+        }
+        return null;
+    }
+
+    public Gee.ArrayList<Gee.HashMap<string, string>> get_pregnancy_history () {
+        var history = new Gee.ArrayList<Gee.HashMap<string, string>> ();
+        string query = """
+            SELECT start_date, ended_at
+            FROM pregnancy
+            WHERE is_active = 0
+            ORDER BY ended_at DESC;""";
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                var record = new Gee.HashMap<string, string> ();
+                record.set ("start_date", stmt.column_text (0));
+                record.set ("ended_at", stmt.column_text (1));
+                history.add (record);
+            }
+        }
+        return history;
+    }
+
+    public Gee.ArrayList<Gee.HashMap<string, string>> get_all_pregnancies () {
+        var list = new Gee.ArrayList<Gee.HashMap<string, string>> ();
+        string query = """
+            SELECT start_date, ended_at, is_active
+            FROM pregnancy
+            ORDER BY start_date ASC;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                var record = new Gee.HashMap<string, string> ();
+                record.set ("start_date", stmt.column_text (0));
+                record.set ("ended_at", stmt.column_text (1));
+                record.set ("is_active", stmt.column_text (2));
+                list.add (record);
+            }
+        }
+        return list;
+    }
+
+    public Gee.ArrayList<string> get_pregnancy_end_dates () {
+        var dates = new Gee.ArrayList<string> ();
+        string query = """
+            SELECT ended_at
+            FROM pregnancy
+            WHERE is_active = 0
+            AND ended_at != ''
+            ORDER BY ended_at ASC;
+        """;
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                dates.add (stmt.column_text (0));
+            }
+        }
+        return dates;
+    }
+
+    public void delete_pregnancy_record (string start_date) {
+        string query = "DELETE FROM pregnancy WHERE start_date = ?;";
+        Sqlite.Statement stmt;
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return;
+        stmt.bind_text (1, start_date);
+        stmt.step ();
+    }
+
+    public bool has_active_pregnancy () {
+        return get_active_pregnancy () != null;
     }
 }
