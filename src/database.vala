@@ -631,6 +631,26 @@ public class Bloom.Database : GLib.Object {
         return history;
     }
 
+    public Gee.ArrayList<Gee.HashMap<string, string>> get_all_pregnancies () {
+        var list = new Gee.ArrayList<Gee.HashMap<string, string>> ();
+        string query = """
+            SELECT start_date, ended_at, is_active
+            FROM pregnancy
+            ORDER BY start_date ASC;""";
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                var record = new Gee.HashMap<string, string> ();
+                record.set ("start_date", stmt.column_text (0));
+                record.set ("ended_at", stmt.column_text (1));
+                record.set ("is_active", stmt.column_text (2));
+                list.add (record);
+            }
+        }
+        return list;
+    }
+
     public void delete_pregnancy_record (string start_date) {
         string query = "DELETE FROM pregnancy WHERE start_date = ?;";
         Sqlite.Statement stmt;

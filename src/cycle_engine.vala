@@ -119,11 +119,35 @@ public class Bloom.CycleEngine : GLib.Object {
             return lengths;
         }
 
+        var pregnancies = db.get_all_pregnancies ();
+
         for (int i = 1; i < starts.size; i++) {
-            var diff = starts[i].difference (starts[i - 1]);
+            var current_start = starts[i];
+            var prev_start = starts[i - 1];
+
+            var diff = current_start.difference (prev_start);
             int days = (int) (diff / TimeSpan.DAY);
 
-            if (days >= 15 && days <= 60) {
+            bool is_valid = (days >= 15 && days <= 60);
+
+            if (is_valid) {
+                foreach (var preg in pregnancies) {
+                    var preg_start = new GLib.DateTime.from_iso8601 (preg["start_date"] + "T00:00:00Z", null);
+                    GLib.DateTime preg_end;
+
+                    if (preg["is_active"] == "1") {
+                        preg_end = new GLib.DateTime.now_local ();
+                    } else {
+                        preg_end = new GLib.DateTime.from_iso8601 (preg["ended_at"] + "T00:00:00Z", null);
+                    }
+
+                    if (preg_start.compare (current_start) < 0 && preg_end.compare (prev_start) > 0) {
+                        is_valid = false;
+                        break;
+                    }
+                }
+            }
+            if (is_valid) {
                 lengths.add (days);
             }
         }
@@ -307,13 +331,36 @@ public class Bloom.CycleEngine : GLib.Object {
     public int get_all_time_average_cycle_length () {
         var starts = get_cycle_start_dates ();
         var lengths = new Gee.ArrayList<int> ();
+        var pregnancies = db.get_all_pregnancies ();
 
         if (starts.size < 2) return DEFAULT_CYCLE_LENGTH;
 
         for (int i = 1; i < starts.size; i++) {
-            var diff = starts[i].difference (starts[i - 1]);
+            var current_start = starts[i];
+            var prev_start = starts[i - 1];
+            var diff = current_start.difference (prev_start);
             int days = (int) (diff / TimeSpan.DAY);
-            if (days >= 15 && days <= 60) {
+
+            bool is_valid = (days >= 15 && days <= 60);
+
+            if (is_valid) {
+                foreach (var preg in pregnancies) {
+                    var preg_start = new GLib.DateTime.from_iso8601 (preg["start_date"] + "T00:00:00Z", null);
+                    GLib.DateTime preg_end;
+
+                    if (preg["is_active"] == "1") {
+                        preg_end = new GLib.DateTime.now_local ();
+                    } else {
+                        preg_end = new GLib.DateTime.from_iso8601 (preg["ended_at"] + "T00:00:00Z", null);
+                    }
+
+                    if (preg_start.compare (current_start) < 0 && preg_end.compare (prev_start) > 0) {
+                        is_valid = false;
+                        break;
+                    }
+                }
+            }
+            if (is_valid) {
                 lengths.add (days);
             }
         }
