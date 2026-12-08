@@ -355,8 +355,13 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
         var grid_start = first.add_days (-offset);
 
-        var predicted_periods = engine.get_predicted_periods (current_month);
-        var predicted_ovulations = engine.get_predicted_ovulation (current_month);
+        var predicted_periods = new Gee.ArrayList<string> ();
+        var predicted_ovulations = new Gee.ArrayList<string> ();
+
+        if (!db.has_active_pregnancy ()) {
+            predicted_periods = engine.get_predicted_periods (current_month);
+            predicted_ovulations = engine.get_predicted_ovulation (current_month);
+        }
         var pregnancy_ends = db.get_pregnancy_end_dates ();
 
         var day = grid_start;
@@ -855,6 +860,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
                         if (response == "delete") {
                             db.delete_pregnancy_record (record_start_date);
                             update_pregnancy_view ();
+                            rebuild_grid ();
 
                             var toast = new Adw.Toast (_("Record deleted."));
                             toast_overlay.add_toast (toast);
