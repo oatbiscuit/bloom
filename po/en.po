@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:07+0000\n"
+"POT-Creation-Date: 2026-12-15 15:36+0000\n"
 "Last-Translator: Automatically generated\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -59,57 +59,63 @@ msgstr ""
 
 #: data/io.github.oatbiscuit.bloom.metainfo.xml.in:22
 msgid ""
-"View personalised insights, including your average cycle length and "
-"regularity."
+"View personalised insights, including your average cycle length, regularity, "
+"and symptom patterns by cycle day."
 msgstr ""
 
 #: data/io.github.oatbiscuit.bloom.metainfo.xml.in:23
+msgid ""
+"Track pregnancy with LMP-based due dates, gestational age, and pregnancy "
+"history."
+msgstr ""
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:24
 msgid ""
 "All data is stored locally on your device using SQLite. No accounts, no "
 "clouds, no tracking."
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:39
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:40
 msgid "period"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:40
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:41
 msgid "menstruation"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:41
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:42
 msgid "health"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:42
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:43
 msgid "tracker"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:43
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:44
 msgid "cycle"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:61
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:62
 msgid "Track your cycle with the calendar"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:65
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:66
 msgid "Log detailed symptoms and body signs"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:69
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:70
 msgid "View insights and cycle regularity"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:73
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:74
 msgid "View and search your daily notes"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:77
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:78
 msgid "Track your pregnancy"
 msgstr ""
 
-#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:81
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:82
 msgid "Change default settings and import/export data"
 msgstr ""
 
