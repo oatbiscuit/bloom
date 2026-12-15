@@ -392,4 +392,67 @@ public class Bloom.CycleEngine : GLib.Object {
             return _("Irregular");
         }
     }
+
+    public Gee.HashMap<string, Gee.ArrayList<double?>> get_symptom_by_cycle_day () {
+        var result = new Gee.HashMap<string, Gee.ArrayList<double?>> ();
+        int days = int.max (21, int.min (get_median_cycle_length (), 45));
+        string[] symptoms = { "cramps", "bloating", "tenderness", "fatigue",
+                              "headache", "mood", "cravings" };
+        foreach (var s in symptoms) {
+            var arr = new Gee.ArrayList<double?> ();
+            for (int i = 0; i < days; i++) arr.add (0.0);
+            result.set (s, arr);
+        }
+
+        var starts = get_cycle_start_dates ();
+        if (starts.size == 0) return result;
+
+        var today = new GLib.DateTime.now_local ();
+        var cycle_day_counts = new int[days];
+        var logs = db.get_all_symptom_logs ();
+
+        var log_by_date = new Gee.HashMap<string, Gee.HashMap<string, string>> ();
+        foreach (var log in logs) {
+            log_by_date.set (log["date"], log);
+        }
+
+        int start_idx = int.max (0, starts.size - 6);
+        for (int i = start_idx; i < starts.size; i++) {
+            int cycle_length;
+            if (i < starts.size - 1) {
+                var diff = starts[i + 1].difference (starts[i]);
+                cycle_length = (int) (diff / TimeSpan.DAY);
+            } else {
+                var diff = today.difference (starts[i]);
+                cycle_length = (int) (diff / TimeSpan.DAY) + 1;
+            }
+
+            int limit = int.min (cycle_length, days);
+            for (int d = 0; d < limit; d++) {
+                cycle_day_counts[d]++;
+
+                string date_str = starts[i].add_days (d).format ("%Y-%m-%d");
+                if (log_by_date.has_key (date_str)) {
+                    var log = log_by_date[date_str];
+                    foreach (var s in symptoms) {
+                        if (log.has_key (s) && log[s] == "1") {
+                            var arr = result[s];
+                            arr[d] = arr[d] + 1.0;
+                        }
+                    }
+                }
+            }
+        }
+
+        foreach (var s in symptoms) {
+            var arr = result[s];
+            for (int i = 0; i < days; i++) {
+                if (cycle_day_counts[i] > 0) {
+                    arr[i] = arr[i] / cycle_day_counts[i];
+                }
+            }
+        }
+
+        return result;
+    }
 }
