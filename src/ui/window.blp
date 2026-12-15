@@ -172,16 +172,25 @@ template $BloomWindow : Adw.ApplicationWindow {
                   title: _("Symptom Patterns");
                   description: _("Based on your median cycle from the last 6 cycles");
 
-                  DrawingArea symptom_chart_area {
-                    hexpand: true;
-                    vexpand: false;
-                    height-request: 260;
-                    margin-top: 4;
-                    margin-start: 12;
-                    margin-end: 12;
-                    margin-bottom: 12;
+                  Overlay {
+                    DrawingArea symptom_chart_area {
+                      hexpand: true;
+                      vexpand: false;
+                      height-request: 280;
+                      margin-top: 4;
+                      margin-start: 12;
+                      margin-end: 12;
+                      margin-bottom: 12;
+                    }
+
+                    Label symptom_empty_label {
+                      halign: center;
+                      valign: center;
+                      visible: false;
+                      label: _("Log symptoms on the calendar to see patterns");
+                      styles ["dim-label", "caption"]
+                    }
                   }
-                }
                          
                 Adw.PreferencesGroup {
                   title: _("Cycle Overview");

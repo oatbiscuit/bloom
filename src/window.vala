@@ -36,6 +36,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
     [GtkChild] private unowned Gtk.DropDown year_dropdown;
     [GtkChild] private unowned Gtk.DrawingArea heatmap_area;
     [GtkChild] private unowned Gtk.DrawingArea symptom_chart_area;
+    [GtkChild] private unowned Gtk.Label symptom_empty_label;
     [GtkChild] private unowned Adw.ActionRow avg_cycle_row;
     [GtkChild] private unowned Adw.ActionRow med_cycle_row;
     [GtkChild] private unowned Adw.ActionRow avg_period_row;
