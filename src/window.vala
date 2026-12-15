@@ -35,6 +35,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
 
     [GtkChild] private unowned Gtk.DropDown year_dropdown;
     [GtkChild] private unowned Gtk.DrawingArea heatmap_area;
+    [GtkChild] private unowned Gtk.DrawingArea symptom_chart_area;
     [GtkChild] private unowned Adw.ActionRow avg_cycle_row;
     [GtkChild] private unowned Adw.ActionRow med_cycle_row;
     [GtkChild] private unowned Adw.ActionRow avg_period_row;
@@ -157,7 +158,8 @@ public class Bloom.Window : Adw.ApplicationWindow {
         });
 
         heatmap_area.set_draw_func (draw_heatmap);
-        
+        symptom_chart_area.set_draw_func (draw_symptom_chart);
+
         var years = db.get_years_with_data ();
         var year_strings = new Gtk.StringList (null);
         foreach (int y in years) {
@@ -514,6 +516,8 @@ public class Bloom.Window : Adw.ApplicationWindow {
         regularity_label.remove_css_class ("warning");
         regularity_label.remove_css_class ("error");
         regularity_label.remove_css_class ("dim-label");
+
+        symptom_chart_area.queue_draw ();
 
         if (reg_text == _("Very Regular")) {
             regularity_label.add_css_class ("success");
@@ -875,5 +879,173 @@ public class Bloom.Window : Adw.ApplicationWindow {
                 history_rows.add (row);
             }
         }
+    }
+
+    private void draw_symptom_chart (Gtk.DrawingArea area, Cairo.Context cr, int width, int height) {
+        var data = engine.get_symptom_by_cycle_day ();
+        if (data.size == 0) return;
+
+        string[] symptoms = { "cramps", "bloating", "tenderness", "fatigue",
+                              "headache", "mood", "cravings" };
+        string[] labels = { _("Cramps"), _("Bloating"), _("Tenderness"), _("Fatigue"),
+                            _("Headache"), _("Mood"), _("Cravings") };
+
+        int median_cycle = engine.get_median_cycle_length ();
+        int days = int.max (21, int.min (median_cycle, 45));
+        double label_width = 72.0;
+        double right_pad = 4.0;
+        double top_pad = 38.0;
+        double bottom_pad = 8.0;
+
+        double chart_w = width - label_width - right_pad;
+        double cell_w = chart_w / days;
+        double row_h = (height - top_pad - bottom_pad) / symptoms.length;
+        double bar_h = row_h * 0.65;
+        double bar_y_pad = (row_h - bar_h) / 2.0;
+
+        cr.set_source_rgba (0.5, 0.5, 0.5, 0.65);
+        cr.select_font_face ("Sans", Cairo.FontSlant.NORMAL, Cairo.FontWeight.NORMAL);
+        cr.set_font_size (10);
+        int[] ticks = { 1, days / 6 + 1, days / 3 + 1, days / 2 + 1, (days * 2) / 3 + 1, days };
+        foreach (var t in ticks) {
+            double cell_center = label_width + (t - 1) * cell_w + cell_w / 2.0;
+            string s = t.to_string ();
+            Cairo.TextExtents ext;
+            cr.text_extents (s, out ext);
+            cr.move_to (cell_center - ext.width / 2.0, 12.0);
+            cr.show_text (s);
+        }
+
+        int period_len = int.min (engine.get_median_period_length (), days);
+        int cycle_len = int.min (engine.get_median_cycle_length (), days);
+
+        int luteal_len = engine.get_luteal_phase_length ();
+        if (luteal_len <= 0) luteal_len = 14;
+
+        var starts = engine.get_cycle_start_dates ();
+        var opk_dates = db.get_all_positive_opk_dates ();
+        int ovulation_day = 0;
+
+        bool used_opk = false;
+        if (starts.size > 0 && opk_dates.size > 0) {
+            var last_start = starts.last ();
+            for (int i = opk_dates.size - 1; i >= 0; i--) {
+                var opk_dt = new GLib.DateTime.from_iso8601 (opk_dates[i] + "T00:00:00Z", null);
+                if (opk_dt.compare (last_start) >= 0) {
+                    var diff = opk_dt.difference (last_start);
+                    int opk_cycle_day = (int) (diff / TimeSpan.DAY) + 1;
+                    ovulation_day = opk_cycle_day + 1;
+                    used_opk = true;
+                    break;
+                }
+            }
+        }
+
+        if (!used_opk) {
+            ovulation_day = cycle_len - luteal_len;
+        }
+
+        ovulation_day = int.max (period_len + 1, int.min (ovulation_day, days - 1));
+
+        int[] phase_starts = { 0, period_len, ovulation_day - 1, ovulation_day + 1 };
+        int[] phase_ends   = { period_len, ovulation_day - 1, ovulation_day + 1, days };
+
+        string[] phase_labels = { _("M"), _("F"), _("O"), _("L") };
+        double[] phase_colors = {
+            0.88, 0.11, 0.14, 0.45, // Menstrual - red
+            0.20, 0.82, 0.48, 0.35, // Follicular - green
+            0.56, 0.25, 0.67, 0.55, // Ovulation - purple
+            0.95, 0.76, 0.07, 0.45, // Luteal - gold
+        };
+
+        double bar_y = 18.0;
+        double bar_height = 14.0;
+        cr.set_font_size (9);
+        for (int i = 0; i < phase_starts.length; i++) {
+            int start = int.max (0, phase_starts[i]);
+            int end = int.min (days, phase_ends[i]);
+            if (end <= start) continue;
+
+            double x0 = label_width + start * cell_w;
+            double w = (end - start) * cell_w;
+
+            int ci = i * 4;
+            double cr_r = phase_colors[ci];
+            double cr_g = phase_colors[ci + 1];
+            double cr_b = phase_colors[ci + 2];
+            double cr_a = phase_colors[ci + 3];
+
+            double r = bar_height / 2.0;
+            cr.set_source_rgba (cr_r, cr_g, cr_b, cr_a);
+            draw_rounded_rect (cr, x0 + 1.0, bar_y, w - 2.0, bar_height, r);
+            cr.fill ();
+
+            cr.set_source_rgba (0.5, 0.5, 0.5, 0.9);
+            Cairo.TextExtents ext;
+            cr.text_extents (phase_labels[i], out ext);
+            cr.move_to (x0 + w / 2.0 - ext.width / 2.0, bar_y + bar_height - 3.0);
+            cr.show_text (phase_labels[i]);
+        }
+
+        int fertile_start = int.max (0, ovulation_day - 2);
+        cr.set_source_rgba (0.56, 0.25, 0.67, 0.06);
+        cr.rectangle (
+            label_width + fertile_start * cell_w,
+            top_pad,
+            cell_w * 3,
+            height - top_pad - bottom_pad
+        );
+        cr.fill ();
+
+        cr.set_source_rgba (0.88, 0.11, 0.14, 0.06);
+        cr.rectangle (label_width, top_pad, cell_w * 5, height - top_pad - bottom_pad);
+        cr.fill ();
+
+        for (int row = 0; row < symptoms.length; row++) {
+            string sym = symptoms[row];
+            var arr = data[sym];
+            double y = top_pad + row * row_h + bar_y_pad;
+
+            cr.set_source_rgb (0.5, 0.5, 0.5);
+            cr.select_font_face ("Sans", Cairo.FontSlant.NORMAL, Cairo.FontWeight.NORMAL);
+            cr.set_font_size (11);
+            cr.move_to (0, y + bar_h * 0.75);
+            cr.show_text (labels[row]);
+
+            for (int d = 0; d < days; d++) {
+                double x = label_width + d * cell_w;
+                double? boxed_prob = arr[d];
+                double prob = boxed_prob ?? 0.0;
+                double gap = 1.0;
+                double w = cell_w - gap;
+
+                if (prob <= 0.001) {
+                    cr.set_source_rgba (0.5, 0.5, 0.5, 0.12);
+                } else {
+                    double alpha = 0.3 + prob * 0.7;
+                    cr.set_source_rgba (0.88, 0.11, 0.14, alpha);
+                }
+
+                double r = double.min (w, bar_h) * 0.2;
+                draw_rounded_rect (cr, x, y, w, bar_h, r);
+                cr.fill ();
+            }
+        }
+
+        cr.set_source_rgba (0.5, 0.5, 0.5, 0.25);
+        cr.set_line_width (1.0);
+        cr.move_to (label_width, height - bottom_pad);
+        cr.line_to (width - right_pad, height - bottom_pad);
+        cr.stroke ();
+    }
+
+    private void draw_rounded_rect (Cairo.Context cr, double x, double y, double w, double h, double r) {
+        double deg = Math.PI / 180.0;
+        cr.new_sub_path ();
+        cr.arc (x + w - r, y + r, r, -90 * deg, 0 * deg);
+        cr.arc (x + w - r, y + h - r, r, 0 * deg, 90 * deg);
+        cr.arc (x + r, y + h - r, r, 90 * deg, 180 * deg);
+        cr.arc (x + r, y + r, r, 180 * deg, 270 * deg);
+        cr.close_path ();
     }
 }
