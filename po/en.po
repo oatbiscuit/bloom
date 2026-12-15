@@ -3,6 +3,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 14:18+0000\n"
 "Last-Translator: Automatically generated\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 
 #: data/io.github.oatbiscuit.bloom.desktop.in:2
 #: data/io.github.oatbiscuit.bloom.metainfo.xml.in:8 src/ui/window.blp:5
@@ -418,10 +419,6 @@ msgstr ""
 
 #: src/ui/window.blp:126
 msgid "Yearly Heatmap"
-msgstr ""
-
-#: src/ui/window.blp:151 src/ui/window.blp:158 src/ui/window.blp:165
-msgid ""
 msgstr ""
 
 #: src/ui/window.blp:152
