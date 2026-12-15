@@ -883,6 +883,17 @@ public class Bloom.Window : Adw.ApplicationWindow {
     }
 
     private void draw_symptom_chart (Gtk.DrawingArea area, Cairo.Context cr, int width, int height) {
+        var logs = db.get_all_symptom_logs ();
+
+        if (logs.size == 0) {
+            cr.set_source_rgba (0.5, 0.5, 0.5, 0.06);
+            cr.rectangle (0, 0, width, height);
+            cr.fill ();
+            symptom_empty_label.visible = true;
+            return;
+        }
+        symptom_empty_label.visible = false;
+
         var data = engine.get_symptom_by_cycle_day ();
         if (data.size == 0) return;
 

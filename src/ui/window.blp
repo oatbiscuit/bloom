@@ -148,21 +148,21 @@ template $BloomWindow : Adw.ApplicationWindow {
                     Box {
                       orientation: horizontal;
                       spacing: 6;
-                      Label { label: _("■"); styles ["caption", "period_color"] }
+                      Label { label: "■"; styles ["caption", "period_color"] }
                       Label { label: _("Period"); styles ["caption", "dim-label"] }
                     }
 
                     Box {
                       orientation: horizontal;
                       spacing: 6;
-                      Label { label: _("■"); styles ["caption", "ovulation_color"] }
+                      Label { label: "■"; styles ["caption", "ovulation_color"] }
                       Label { label: _("Ovulation"); styles ["caption", "dim-label"] }
                     }
 
                     Box {
                       orientation: horizontal;
                       spacing: 6;
-                      Label { label: _("■"); styles ["caption", "preg_end_color"] }
+                      Label { label: "■"; styles ["caption", "preg_end_color"] }
                       Label { label: _("Pregnancy End"); styles ["caption", "dim-label"] }
                     }
                   }
@@ -173,16 +173,18 @@ template $BloomWindow : Adw.ApplicationWindow {
                   description: _("Based on your median cycle from the last 6 cycles");
 
                   Overlay {
-                    DrawingArea symptom_chart_area {
+                    height-request: 260;
+                    child: DrawingArea symptom_chart_area {
                       hexpand: true;
-                      vexpand: false;
-                      height-request: 280;
+                      vexpand: true;
+                      height-request: 260;
                       margin-top: 4;
                       margin-start: 12;
                       margin-end: 12;
                       margin-bottom: 12;
-                    }
+                    };
 
+                    [overlay]
                     Label symptom_empty_label {
                       halign: center;
                       valign: center;
@@ -191,6 +193,7 @@ template $BloomWindow : Adw.ApplicationWindow {
                       styles ["dim-label", "caption"]
                     }
                   }
+                }
                          
                 Adw.PreferencesGroup {
                   title: _("Cycle Overview");
