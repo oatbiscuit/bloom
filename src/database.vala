@@ -682,4 +682,24 @@ public class Bloom.Database : GLib.Object {
     public bool has_active_pregnancy () {
         return get_active_pregnancy () != null;
     }
+
+    public Gee.ArrayList<Gee.HashMap<string, string>> get_all_symptom_logs () {
+        var logs = new Gee.ArrayList<Gee.HashMap<string, string>> ();
+        string query = """
+            SELECT date, cramps, bloating, tenderness, fatigue, headache, mood, cravings
+            FROM day_logs
+            WHERE cramps=1 OR bloating=1 OR tenderness=1 OR fatigue=1
+               OR headache=1 OR mood=1 OR cravings=1
+            ORDER BY date ASC;
+        """;
+        Sqlite.Statement stmt;
+        if (db.prepare_v2 (query, -1, out stmt) != Sqlite.OK) return logs;
+        while (stmt.step () == Sqlite.ROW) {
+            var row = new Gee.HashMap<string, string> ();
+            row.set ("date", stmt.column_text (0));
+            for (int i = 1; i <= 7; i++) row.set (stmt.column_name (i), stmt.column_text (i));
+            logs.add (row);
+        }
+        return logs;
+    }
 }
