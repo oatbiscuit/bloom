@@ -433,10 +433,6 @@ msgstr ""
 msgid "Yearly Heatmap"
 msgstr ""
 
-#: src/ui/window.blp:151 src/ui/window.blp:158 src/ui/window.blp:165
-msgid "■"
-msgstr ""
-
 #: src/ui/window.blp:152
 msgid "Period"
 msgstr ""
