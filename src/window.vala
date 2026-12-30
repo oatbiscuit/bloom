@@ -23,6 +23,8 @@ public class Bloom.Window : Adw.ApplicationWindow {
     [GtkChild] private unowned Adw.ViewSwitcher view_switcher;
     [GtkChild] private unowned Adw.ViewStack view_stack;
 
+    [GtkChild] private unowned Gtk.Button quick_add_btn;
+
     [GtkChild] private unowned Adw.ToastOverlay toast_overlay;
     [GtkChild] private unowned Gtk.Button prev_month_btn;
     [GtkChild] private unowned Gtk.Button next_month_btn;
@@ -108,6 +110,11 @@ public class Bloom.Window : Adw.ApplicationWindow {
         
         search_notes_entry.search_changed.connect (() => {
             update_notes_view (search_notes_entry.text);
+        });
+
+        quick_add_btn.clicked.connect (() => {
+            var today = new GLib.DateTime.now_local ();
+            on_day_clicked (today);
         });
 
         start_calendar.day_selected.connect (() => {
@@ -290,6 +297,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
         Object (application: app);
 
         ActionEntry[] win_actions = {
+            { "quick-add", this.on_quick_add_action },
             { "curr-month", this.on_curr_month_action },
             { "prev-month", this.on_prev_month_action },
             { "next-month", this.on_next_month_action },
@@ -301,6 +309,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
         };
         this.add_action_entries (win_actions, this);
 
+        this.application.set_accels_for_action ("win.quick-add", { "<primary>n" });
         this.application.set_accels_for_action ("win.curr-month", { "<primary>t" });
         this.application.set_accels_for_action ("win.prev-month", { "<primary>Left" });
         this.application.set_accels_for_action ("win.next-month", { "<primary>Right" });
@@ -637,6 +646,11 @@ public class Bloom.Window : Adw.ApplicationWindow {
         dialog.present (this);
     }
     
+    private void on_quick_add_action () {
+        var today = new GLib.DateTime.now_local ();
+        on_day_clicked (today);
+    }
+
     private void on_curr_month_action () {
         var now = new GLib.DateTime.now_local ();
         current_month = new GLib.DateTime.local (now.get_year (), now.get_month (), 1, 0, 0, 0);
