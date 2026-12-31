@@ -50,6 +50,13 @@ template $BloomWindow : Adw.ApplicationWindow {
           menu-model: main_menu;
           primary: true;
         }
+
+        [end]
+        Button quick_add_btn {
+          icon-name: "list-add-symbolic";
+          tooltip-text: _("Log Today");
+          styles ["flat"]
+        }
       }
 
       Adw.ViewStack view_stack {
