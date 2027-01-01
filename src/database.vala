@@ -532,6 +532,32 @@ public class Bloom.Database : GLib.Object {
         return data;
     }
 
+    public Gee.HashMap<string, int> get_year_flow_days (int year) {
+        var data = new Gee.HashMap<string, int> ();
+        string query = @"SELECT date, flow FROM day_logs WHERE is_period = 1 AND date LIKE '$year-%';";
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                data.set (stmt.column_text (0), stmt.column_int (1));
+            }
+        }
+        return data;
+    }
+
+    public Gee.ArrayList<int> get_all_period_flow_days () {
+        var flows = new Gee.ArrayList<int> ();
+        string query = "SELECT flow FROM day_logs WHERE is_period = 1 AND flow > 0;";
+        Sqlite.Statement stmt;
+
+        if (db.prepare_v2 (query, -1, out stmt) == Sqlite.OK) {
+            while (stmt.step () == Sqlite.ROW) {
+                flows.add (stmt.column_int (0));
+            }
+        }
+        return flows;
+    }
+
     public Gee.HashMap<string, bool> get_year_ovulation_days (int year) {
         var data = new Gee.HashMap<string, bool> ();
         string query = @"SELECT date FROM day_logs WHERE ovulation_test >= 2 AND date LIKE '$year-%';";

@@ -399,7 +399,11 @@ public class Bloom.Window : Adw.ApplicationWindow {
                 }
 
                 if (is_actual_period) {
-                    btn.add_css_class ("period_day");
+                    int flow = db.get_log (date_string, "flow");
+                    if (flow == 1) btn.add_css_class ("spotting_day");
+                    else if (flow == 2) btn.add_css_class ("light_day");
+                    else if (flow == 4) btn.add_css_class ("heavy_day");
+                    else btn.add_css_class ("period_day");
                     tooltip_lines.add (_("Period Day"));
                 } else if (predicted_periods.contains (date_string)) {
                     btn.add_css_class ("predicted_period_day");
@@ -713,6 +717,7 @@ public class Bloom.Window : Adw.ApplicationWindow {
         int year = int.parse (year_str);
 
         var period_data = db.get_year_period_days (year);
+        var flow_data = db.get_year_flow_days (year);
         var ovulation_data = db.get_year_ovulation_days (year);
         var pregnancy_ends = db.get_pregnancy_end_dates ();
 
@@ -767,9 +772,20 @@ public class Bloom.Window : Adw.ApplicationWindow {
             bool is_pregnancy_end = pregnancy_ends.contains (date_str);
 
             if (is_pregnancy_end) {
-                cr.set_source_rgb (0.2000, 0.8196, 0.4784);
+                cr.set_source_rgb (0.2000, 0.8196, 0.4784); // Green (#33d17a)
             } else if (is_period) {
-                cr.set_source_rgb (0.88, 0.11, 0.14);
+                int flow = flow_data.has_key (date_str) ? flow_data[date_str] : 0;
+                if (flow == 1) {
+                    cr.set_source_rgb (0.98, 0.75, 0.78); // #fac0c7
+                } else if (flow == 2) {
+                    cr.set_source_rgb (0.96, 0.55, 0.60); // #f58c99
+                } else if (flow == 3) {
+                    cr.set_source_rgb (0.88, 0.11, 0.14); // #e01c24
+                } else if (flow == 4) {
+                    cr.set_source_rgb (0.55, 0.04, 0.10); // #8c0a1a
+                } else {
+                    cr.set_source_rgb (0.88, 0.11, 0.14); // #e01c24
+                }
             } else if (is_ovulation) {
                 cr.set_source_rgb (0.56, 0.25, 0.67);
             } else {

@@ -151,13 +151,39 @@ template $BloomWindow : Adw.ApplicationWindow {
                     spacing: 12;
                     halign: center;
                     margin-bottom: 12;
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "flow_spotting_color"] }
+                      Label { label: _("Spotting"); styles ["caption", "dim-label"] }
+                    }
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "flow_light_color"] }
+                      Label { label: _("Light"); styles ["caption", "dim-label"] }
+                    }
 
                     Box {
                       orientation: horizontal;
                       spacing: 6;
-                      Label { label: "■"; styles ["caption", "period_color"] }
-                      Label { label: _("Period"); styles ["caption", "dim-label"] }
+                      Label { label: "■"; styles ["caption", "flow_medium_color"] }
+                      Label { label: _("Medium"); styles ["caption", "dim-label"] }
                     }
+
+                    Box {
+                      orientation: horizontal;
+                      spacing: 6;
+                      Label { label: "■"; styles ["caption", "flow_heavy_color"] }
+                      Label { label: _("Heavy"); styles ["caption", "dim-label"] }
+                    }
+                  }
+
+                  Box {
+                    orientation: horizontal;
+                    spacing: 12;
+                    halign: center;
+                    margin-bottom: 12;
 
                     Box {
                       orientation: horizontal;

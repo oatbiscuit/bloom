@@ -33,6 +33,36 @@
     background-color: alpha(#e01b24, 0.35);
 }
 
+.calendar_grid button.spotting_day {
+    background-color: alpha(#fac0c7, 0.2);
+    color: #fac0c7;
+    border-radius: 50%;
+}
+
+.calendar_grid button.spotting_day:hover {
+    background-color: alpha(#fac0c7, 0.35);
+}
+
+.calendar_grid button.light_day {
+    background-color: alpha(#f58c99, 0.2);
+    color: #f58c99;
+    border-radius: 50%;
+}
+
+.calendar_grid button.light_day:hover {
+    background-color: alpha(#f58c99, 0.35);
+}
+
+.calendar_grid button.heavy_day {
+    background-color: alpha(#8c0a1a, 0.2);
+    color: #8c0a1a;
+    border-radius: 50%;
+}
+
+.calendar_grid button.heavy_day:hover {
+    background-color: alpha(#8c0a1a, 0.35);
+}
+
 .calendar_grid button.predicted_period_day {
     border-width: 2px;
     border-style: dashed;
@@ -83,4 +113,18 @@
 
 .preg_end_color {
   color: #33d17a;
+}
+
+
+.flow_spotting_color {
+  color: #fac0c7;
+}
+.flow_light_color {
+  color: #f58c99;
+}
+.flow_medium_color {
+  color: #e01c24;
+}
+.flow_heavy_color {
+  color: #8c0a1a;
 }
