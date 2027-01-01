@@ -652,7 +652,7 @@ msgstr "Beenden"
 
 #: src/app.vala:77
 msgid "translator-credits"
-msgstr "Übersetzerangaben"
+msgstr "mondstern"
 
 #: src/app.vala:84
 msgid "Medical Disclaimer"
