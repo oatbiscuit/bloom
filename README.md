@@ -90,6 +90,19 @@ sudo meson install -C build
 sudo ninja -C build uninstall
 ```
 
+## Translating Bloom.
+To translate Bloom, please follow these steps:
+
+1. Fork the repo.
+2. `git clone` your forked repo locally to your computer/device.
+3. Use a translation app, such as [poedit (flathub)](https://flathub.org/en/apps/net.poedit.Poedit)
+   - 3a. to create a new translation, open the `*.pot` file within the `po` folder and select the language you want to translate to, OR
+   - 3b. to translate an existing language, open the `*.po` file of the language you want to update,
+4. Make sure to add your name or username where it says `translator-credit`, so it displays in the About section of the app.
+5. Save the file and create a `git commit`.
+6. Update the `LINGUAS` file in the `po` folder with your language code, in alphabetical order, and `git commit` the changes.
+7. `git push` to your fork and then create a `Pull Request` titled `i18n(<language_code>): add/update <Language> translation` where `<language_code>` is the code for your language (e.g. `English` is `en`) and `<Language>` is the name of your language (e.g English).
+
 ## medical disclaimer
 bloom is a wellness tracker intended for personal awareness only. It is not a medical application and should not be used as a method of contraception or for medical diagnosis. The predictions provided are estimates based on historical data and should not replace professional medical advice.
 
