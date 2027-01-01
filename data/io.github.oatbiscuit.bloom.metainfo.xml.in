@@ -84,11 +84,13 @@
   </screenshots>
 
   <releases>
-      <release version="1.3.0" date="2026-12-15">
+      <release version="1.4.0" date="2027-01-01">
         <description translate="no">
           <ul>
-            <li>Added Symptom Patterns to the Insights page, showing symptom probability by cycle day based on your median cycle.</li>
-            <li>Added a dynamic cycle phase bar (Menstrual, Follicular, Ovulation, Luteal) to the symptom chart.</li>
+            <li>Added a quick add today button and shortcut, so a user can quickly add today's period day, using Ctrl+N or the button.</li>
+            <li>Added German translations. Danke Schon mondstern.</li>
+            <li>Added colour gradient to flow insights for the different levels of flow (spotting, light, medium, heavy) defaults to medium if flow not selected.</li>
+            <li>Added translation instructions to the README file.</li>
           </ul>
         </description>
       </release>
