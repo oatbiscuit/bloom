@@ -1,0 +1,993 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Bloom package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Bloom\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 23:43+0000\n"
+"PO-Revision-Date: 2027-01-01 20:22+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.10\n"
+
+#: data/io.github.oatbiscuit.bloom.desktop.in:2
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:8 src/ui/window.blp:5
+#: src/app.vala:70
+msgid "Bloom"
+msgstr "Bloom"
+
+#: data/io.github.oatbiscuit.bloom.desktop.in:3
+msgid "Health Tracker"
+msgstr "Gesundheits-Tracker"
+
+#: data/io.github.oatbiscuit.bloom.desktop.in:4 src/app.vala:71
+msgid "Track your menstrual cycle and symptoms"
+msgstr "Verfolge Deine Menstruationszyklus und Deine Symptome"
+
+#: data/io.github.oatbiscuit.bloom.desktop.in:10
+msgid "period;menstruation;health;tracker;cycle;"
+msgstr "Periode;Menstruation;Gesundheit;Tracker;Zyklus;"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:9
+msgid "Bloom is a private and native cycle tracker"
+msgstr "Bloom ist ein privater und nativer Zyklustracker"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:12
+msgid "oatbiscuit"
+msgstr "oatbiscuit"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:16
+msgid ""
+"Bloom is a private and native cycle tracker. It helps you understand your "
+"body's patterns by predicting upcoming periods and ovulation days without "
+"ever sending your data to the cloud."
+msgstr ""
+"Bloom ist ein privater und nativer Zyklustracker. Er hilft Dir, die Muster "
+"Deines Körpers zu verstehen, indem er kommende Perioden und Eisprungtage "
+"vorhersagt, ohne Deine Daten jemals in die Cloud zu senden."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:17
+msgid "Features:"
+msgstr "Funktionen:"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:19
+msgid ""
+"Predict upcoming periods and ovulation days using a rolling median of your "
+"last 6 cycles."
+msgstr ""
+"Vorhersage künftiger Perioden und Eisprungtage anhand einer gleitenden "
+"Medianwert-Analyse Deiner letzten 6 Zyklen."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:20
+msgid ""
+"Log basal body temperature, cervical mucus, and ovulation test (OPK) results."
+msgstr ""
+"Protokolle der basalen Körpertemperatur, des Zervixschleims und der "
+"Ergebnisse von Eisprungtests (OPK)."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:21
+msgid "Keep track of physical symptoms and daily notes."
+msgstr "Verfolge körperliche Symptome und tägliche Notizen."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:22
+msgid ""
+"View personalised insights, including your average cycle length, regularity, "
+"and symptom patterns by cycle day."
+msgstr ""
+"Zeigt personalisierte Einblicke an, einschließlich Deiner durchschnittlichen "
+"Zykluslänge, Regelmäßigkeit und Symptommuster nach Zyklustag."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:23
+msgid ""
+"Track pregnancy with LMP-based due dates, gestational age, and pregnancy "
+"history."
+msgstr ""
+"Verfolge die Schwangerschaft mit LMP-basierten Fälligkeitsterminen, "
+"Gestationsalter und Schwangerschaftsgeschichte."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:24
+msgid ""
+"All data is stored locally on your device using SQLite. No accounts, no "
+"clouds, no tracking."
+msgstr ""
+"Alle Daten werden lokal auf Deinem Gerät mit SQLite gespeichert. Keine "
+"Konten, keine Clouds, kein Tracking."
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:40
+msgid "period"
+msgstr "Zeitraum"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:41
+msgid "menstruation"
+msgstr "Menstruation"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:42
+msgid "health"
+msgstr "Gesundheit"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:43
+msgid "tracker"
+msgstr "Tracker"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:44
+msgid "cycle"
+msgstr "Zyklus"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:62
+msgid "Track your cycle with the calendar"
+msgstr "Verfolge Deinen Zyklus mit dem Kalender"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:66
+msgid "Log detailed symptoms and body signs"
+msgstr "Protokolliere detaillierte Symptome und körperliche Anzeichen"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:70
+msgid "View insights and cycle regularity"
+msgstr "Anzeigen von Erkenntnissen und Zyklusstabilität"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:74
+msgid "View and search your daily notes"
+msgstr "Zeigt Deine täglichen Notizen an und durchsucht sie"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:78
+msgid "Track your pregnancy"
+msgstr "Verfolge deine Schwangerschaft"
+
+#: data/io.github.oatbiscuit.bloom.metainfo.xml.in:82
+msgid "Change default settings and import/export data"
+msgstr "Standardeinstellungen ändern und importiert/exportiert Daten"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:6
+msgid "Custom Cycle Length"
+msgstr "Benutzerdefinierte Zykluslänge"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:7
+msgid ""
+"Set to 0 to use the rolling median. Set to a number (15-60) to override."
+msgstr ""
+"Setze den Wert auf 0, um den gleitenden Median zu verwenden. Setze den Wert "
+"auf eine Zahl (15–60), um die Standardeinstellung zu überschreiben."
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:11
+msgid "Custom Period Length"
+msgstr "Benutzerdefinierte Dauer der Zeiträume"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:12
+msgid "Set to 0 to use the rolling median. Set to a number (1-14) to override."
+msgstr ""
+"Setze den Wert auf 0, um den gleitenden Median zu verwenden. Setze den Wert "
+"auf eine Zahl (1–14), um die Einstellung zu überschreiben."
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:16
+msgid "Custom Luteal Phase Length"
+msgstr "Individuelle Länge der Lutealphase"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:17
+msgid "The number of days between ovulation and the next period."
+msgstr "Die Anzahl der Tage zwischen dem Eisprung und der nächsten Periode."
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:21
+msgid "Week Start Day"
+msgstr "Starttag der Woche"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:22
+msgid "Which day the week starts on (monday or sunday)."
+msgstr "An welchem Tag beginnt die Woche (Montag oder Sonntag)."
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:27
+msgid "Reminder Hour"
+msgstr "Erinnerungsstunde"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:28
+msgid "The hour of the day (0-23) to send the period reminder."
+msgstr ""
+"Die Tageszeit (0–23), zu der die Periodenerinnerung gesendet werden soll."
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:33
+msgid "Last Period Reminder"
+msgstr "Erinnerung an die letzte Periode"
+
+#: data/io.github.oatbiscuit.bloom.gschema.xml:34
+msgid "The date (YYYY-MM-DD) when the last period reminder was sent."
+msgstr ""
+"Das Datum (JJJJ-MM-TT), an dem die letzte Perioden-Erinnerung gesendet wurde."
+
+#: src/ui/day-dialog.blp:13
+msgid "Clear Day"
+msgstr "Tag löschen"
+
+#: src/ui/day-dialog.blp:19 src/ui/day-dialog.blp:24
+msgid "Log Period"
+msgstr "Protokollzeitraum"
+
+#: src/ui/day-dialog.blp:26 src/ui/window.blp:101
+msgid "Cycle"
+msgstr "Zyklus"
+
+#: src/ui/day-dialog.blp:29 src/window.vala:403
+msgid "Period Day"
+msgstr "Tag der Periode"
+
+#: src/ui/day-dialog.blp:30
+msgid "Mark this day as a bleeding day"
+msgstr "Markiere diesen Tag als einen blutigen Tag"
+
+#: src/ui/day-dialog.blp:34
+msgid "Flow"
+msgstr "Fluss"
+
+#: src/ui/day-dialog.blp:37
+msgid "None"
+msgstr "Nichts"
+
+#: src/ui/day-dialog.blp:38
+msgid "Spotting"
+msgstr "Blutungen"
+
+#: src/ui/day-dialog.blp:39
+msgid "Light"
+msgstr "Leicht"
+
+#: src/ui/day-dialog.blp:40
+msgid "Medium"
+msgstr "Mittel"
+
+#: src/ui/day-dialog.blp:41
+msgid "Heavy"
+msgstr "Schwer"
+
+#: src/ui/day-dialog.blp:48
+msgid "Body"
+msgstr "Körper"
+
+#: src/ui/day-dialog.blp:51
+msgid "Ovulation Test (OPK)"
+msgstr "Eisprungtest (OPK)"
+
+#: src/ui/day-dialog.blp:54 src/ui/day-dialog.blp:79
+msgid "Not Logged"
+msgstr "Nicht eingetragen"
+
+#: src/ui/day-dialog.blp:55
+msgid "Negative"
+msgstr "Negativ"
+
+#: src/ui/day-dialog.blp:56
+msgid "Positive (LH Surge)"
+msgstr "Positiv (LH-Anstieg)"
+
+#: src/ui/day-dialog.blp:57
+msgid "Peak"
+msgstr "Spitzenwert"
+
+#: src/ui/day-dialog.blp:63
+msgid "Basal Temperature (BBT)"
+msgstr "Basaltemperatur (BBT)"
+
+#: src/ui/day-dialog.blp:64
+msgid "in celsius (°C)"
+msgstr "in Celsius (°C)"
+
+#: src/ui/day-dialog.blp:76
+msgid "Cervical Mucus (CM)"
+msgstr "Zervixschleim (CM)"
+
+#: src/ui/day-dialog.blp:80
+msgid "Dry / None"
+msgstr "Trocken / Keine"
+
+#: src/ui/day-dialog.blp:81
+msgid "Sticky"
+msgstr "Klebrig"
+
+#: src/ui/day-dialog.blp:82
+msgid "Creamy"
+msgstr "Cremig"
+
+#: src/ui/day-dialog.blp:83
+msgid "Egg White / Stretchy"
+msgstr "Eiweiß / Dehnbar"
+
+#: src/ui/day-dialog.blp:90 src/ui/day-dialog.blp:93 src/ui/window.blp:260
+#: src/shortcuts-dialog.blp:32 src/shortcuts-dialog.blp:62
+msgid "Notes"
+msgstr "Notizen"
+
+#: src/ui/day-dialog.blp:98
+msgid "Symptoms"
+msgstr "Symptome"
+
+#: src/ui/day-dialog.blp:101 src/window.vala:916
+msgid "Cramps"
+msgstr "Krämpfe"
+
+#: src/ui/day-dialog.blp:105 src/window.vala:916
+msgid "Bloating"
+msgstr "Blähungen"
+
+#: src/ui/day-dialog.blp:109
+msgid "Breast Tenderness"
+msgstr "Brustspannen"
+
+#: src/ui/day-dialog.blp:113 src/window.vala:916
+msgid "Fatigue"
+msgstr "Müdigkeit"
+
+#: src/ui/day-dialog.blp:117 src/window.vala:917
+msgid "Headache"
+msgstr "Kopfschmerzen"
+
+#: src/ui/day-dialog.blp:121
+msgid "Mood Changes"
+msgstr "Stimmungsschwankungen"
+
+#: src/ui/day-dialog.blp:125 src/window.vala:917
+msgid "Cravings"
+msgstr "Heißhunger"
+
+#: src/ui/preferences.blp:5 src/ui/preferences.blp:8 src/ui/window.blp:455
+#: src/shortcuts-dialog.blp:8
+msgid "Preferences"
+msgstr "Einstellungen"
+
+#: src/ui/preferences.blp:11 src/ui/window.blp:68 src/shortcuts-dialog.blp:24
+#: src/shortcuts-dialog.blp:42
+msgid "Calendar"
+msgstr "Kalender"
+
+#: src/ui/preferences.blp:14
+msgid "Week Starts On"
+msgstr "Woche beginnt am"
+
+#: src/ui/preferences.blp:22
+msgid "Cycle Overrides"
+msgstr "Zyklus-Überschreibungen"
+
+#: src/ui/preferences.blp:25
+msgid "Cycle Length"
+msgstr "Zykluslänge"
+
+#: src/ui/preferences.blp:26 src/ui/preferences.blp:38
+msgid "Set to 0 to use automated predictions"
+msgstr "Setze es auf 0, um automatische Vorhersagen zu verwenden"
+
+#: src/ui/preferences.blp:37
+msgid "Period Length"
+msgstr "Dauer der Periode"
+
+#: src/ui/preferences.blp:49
+msgid "Luteal Phase Length"
+msgstr "Länge der Lutealphase"
+
+#: src/ui/preferences.blp:50
+msgid "Days between ovulation and next period"
+msgstr "Tage zwischen dem Eisprung und der nächsten Periode"
+
+#: src/ui/preferences.blp:62
+msgid "Notifications"
+msgstr "Benachrichtigung"
+
+#: src/ui/preferences.blp:65
+msgid "Reminder Time"
+msgstr "Erinnerungszeit"
+
+#: src/ui/preferences.blp:66
+msgid "Hour of the day to remind you about your period"
+msgstr "Tageszeit, zu der Du an Deine Periode erinnert wirst"
+
+#: src/ui/preferences.blp:78
+msgid "Data and Privacy"
+msgstr "Daten und Datenschutz"
+
+#: src/ui/preferences.blp:79
+msgid "Your data is stored locally on this device."
+msgstr "Deine Daten werden lokal auf diesem Gerät gespeichert."
+
+#: src/ui/preferences.blp:82
+msgid "Database Location"
+msgstr "Speicherort der Datenbank"
+
+#: src/ui/preferences.blp:88
+msgid "Copy Path"
+msgstr "Pfad kopieren"
+
+#: src/ui/preferences.blp:93
+msgid "Export Data"
+msgstr "Daten exportieren"
+
+#: src/ui/preferences.blp:94
+msgid "Save your logs to a CSV file"
+msgstr "Speichere deine Protokolle in einer CSV-Datei"
+
+#: src/ui/preferences.blp:106
+msgid "Import Data"
+msgstr "Daten importieren"
+
+#: src/ui/preferences.blp:107
+msgid "Restore your logs from a CSV file"
+msgstr "Stelle Deine Protokolle aus einer CSV-Datei wieder her"
+
+#: src/ui/preferences.blp:119 src/ui/preferences.blp:126
+msgid "Delete All Data"
+msgstr "Alle Daten löschen"
+
+#: src/ui/preferences.blp:120
+msgid "WARNING: This action cannot be undone."
+msgstr "WARNUNG: Dieser Vorgang kann nicht rückgängig gemacht werden."
+
+#: src/ui/window.blp:17 src/shortcuts-dialog.blp:52
+msgid "Previous Month"
+msgstr "Vormonat"
+
+#: src/ui/window.blp:23 src/shortcuts-dialog.blp:56
+msgid "Next Month"
+msgstr "Nächsten Monat"
+
+#: src/ui/window.blp:29 src/shortcuts-dialog.blp:48
+msgid "Go to Current Month"
+msgstr "Zum aktuellen Monat wechseln"
+
+#: src/ui/window.blp:49
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#: src/ui/window.blp:57 src/shortcuts-dialog.blp:44
+msgid "Log Today"
+msgstr "Heute eintragen"
+
+#: src/ui/window.blp:104
+msgid "Current Cycle Day"
+msgstr "Aktueller Zyklustag"
+
+#: src/ui/window.blp:108
+msgid "Next Period Date"
+msgstr "Datum der nächsten Periode"
+
+#: src/ui/window.blp:117 src/shortcuts-dialog.blp:28
+msgid "Insights"
+msgstr "Einblicke"
+
+#: src/ui/window.blp:131
+msgid "Cycle Insights"
+msgstr "Zyklus Einblicke"
+
+#: src/ui/window.blp:133
+msgid "Yearly Heatmap"
+msgstr "Jahres-Heatmap"
+
+#: src/ui/window.blp:159
+msgid "Period"
+msgstr "Zeitraum"
+
+#: src/ui/window.blp:166 src/window.vala:700
+msgid "Ovulation"
+msgstr "Eisprung"
+
+#: src/ui/window.blp:173
+msgid "Pregnancy End"
+msgstr "Ende der Schwangerschaft"
+
+#: src/ui/window.blp:179
+msgid "Symptom Patterns"
+msgstr "Symptomverläufe"
+
+#: src/ui/window.blp:180
+msgid "Based on your median cycle from the last 6 cycles"
+msgstr "Basierend auf Deinen Medianzyklus der letzten 6 Zyklen"
+
+#: src/ui/window.blp:199
+msgid "Log symptoms on the calendar to see patterns"
+msgstr "Trage die Symptome in den Kalender ein, um Muster zu erkennen"
+
+#: src/ui/window.blp:206
+msgid "Cycle Overview"
+msgstr "Zyklusübersicht"
+
+#: src/ui/window.blp:209
+msgid "Average Cycle Length"
+msgstr "Durchschnittliche Zyklusdauer"
+
+#: src/ui/window.blp:212
+msgid "Median Cycle Length"
+msgstr "Median der Zykluslänge"
+
+#: src/ui/window.blp:215
+msgid "Average Period Length"
+msgstr "Durchschnittliche Periodendauer"
+
+#: src/ui/window.blp:218
+msgid "Median Period Length"
+msgstr "Median der Periodendauer"
+
+#: src/ui/window.blp:223
+msgid "Cycle Health"
+msgstr "Zyklusgesundheit"
+
+#: src/ui/window.blp:226
+msgid "Regularity"
+msgstr "Regelmäßigkeit"
+
+#: src/ui/window.blp:227
+msgid "Based on your last 6 cycles"
+msgstr "Basierend auf Deine letzten 6 Zyklen"
+
+#: src/ui/window.blp:230 src/cycle_engine.vala:380 src/window.vala:553
+msgid "Not enough data"
+msgstr "Nicht genügend Daten"
+
+#: src/ui/window.blp:236
+msgid "All-Time Stats"
+msgstr "Statistiken aller Zeiten"
+
+#: src/ui/window.blp:239
+msgid "All-Time Average Cycle"
+msgstr "Durchschnittlicher Zyklus seit Beginn der Aufzeichnungen"
+
+#: src/ui/window.blp:243
+msgid "All-Time Average Period"
+msgstr "Durchschnittlicher Zeitraum seit Beginn der Aufzeichnungen"
+
+#: src/ui/window.blp:248
+msgid "History"
+msgstr "Verlauf"
+
+#: src/ui/window.blp:250
+msgid "Total Cycles Tracked"
+msgstr "Gesamtzahl der erfassten Zyklen"
+
+#: src/ui/window.blp:280
+msgid "Search your notes…"
+msgstr "Durchsuche deine Notizen…"
+
+#: src/ui/window.blp:289 src/window.vala:139
+msgid "Start Date"
+msgstr "Startdatum"
+
+#: src/ui/window.blp:298 src/window.vala:140
+msgid "End Date"
+msgstr "Enddatum"
+
+#: src/ui/window.blp:308
+msgid "Clear Date Filters"
+msgstr "Datumsfilter löschen"
+
+#: src/ui/window.blp:326 src/window.vala:578
+msgid "No notes yet"
+msgstr "Noch keine Notizen"
+
+#: src/ui/window.blp:327 src/window.vala:579
+msgid "Your notes will appear here. Click a day on the calendar to add a note."
+msgstr ""
+"Deine Notizen werden hier angezeigt. Klicke auf einen Tag im Kalender, um "
+"eine Notiz hinzuzufügen."
+
+#: src/ui/window.blp:331
+msgid "View your notes"
+msgstr "Notizen anzeigen"
+
+#: src/ui/window.blp:343 src/shortcuts-dialog.blp:36
+msgid "Pregnancy"
+msgstr "Schwangerschaft"
+
+#: src/ui/window.blp:365
+msgid "Pregnancy Tracker"
+msgstr "Schwangerschafts-Tracker"
+
+#: src/ui/window.blp:366
+msgid "Track your pregnancy week by week."
+msgstr "Verfolge deine Schwangerschaft Woche für Woche."
+
+#: src/ui/window.blp:369
+msgid "Start Pregnancy"
+msgstr "Schwangerschaft beginnen"
+
+#: src/ui/window.blp:380
+msgid "Pregnancy Details"
+msgstr "Details zur Schwangerschaft"
+
+#: src/ui/window.blp:383
+msgid "Last Menstrual Period (LMP)"
+msgstr "Letzte Menstruation (LMP)"
+
+#: src/ui/window.blp:387
+msgid "Gestational Age"
+msgstr "Gestationsalter"
+
+#: src/ui/window.blp:391
+msgid "Trimester"
+msgstr "Trimester"
+
+#: src/ui/window.blp:395
+msgid "Due Date"
+msgstr "Fälligkeitsdatum"
+
+#: src/ui/window.blp:399
+msgid "Days Until Due"
+msgstr "Tage bis zum Fälligkeitstermin"
+
+#: src/ui/window.blp:404
+msgid "Manage"
+msgstr "Verwalten"
+
+#: src/ui/window.blp:407 src/ui/window.blp:414 src/window.vala:206
+msgid "Adjust LMP Date"
+msgstr "Datum der letzten Menstruation anpassen"
+
+#: src/ui/window.blp:408
+msgid "Update the start date to recalculate your due date"
+msgstr "Aktualisiere das Startdatum, um Deinen Geburtstermin neu zu berechnen"
+
+#: src/ui/window.blp:420 src/ui/window.blp:427 src/window.vala:245
+#: src/window.vala:261
+msgid "End Pregnancy"
+msgstr "Schwangerschaft beenden"
+
+#: src/ui/window.blp:421
+msgid "Mark this pregnancy as ended"
+msgstr "Diese Schwangerschaft als beendet markieren"
+
+#: src/ui/window.blp:435
+msgid "Pregnancy History"
+msgstr "Schwangerschaftsverlauf"
+
+#: src/ui/window.blp:451 src/shortcuts-dialog.blp:12
+msgid "Keyboard Shortcuts"
+msgstr "Tastaturkürzel"
+
+#: src/ui/window.blp:459
+msgid "About"
+msgstr "Über"
+
+#: src/ui/window.blp:465 src/shortcuts-dialog.blp:16
+msgid "Quit"
+msgstr "Beenden"
+
+#: src/app.vala:77
+msgid "translator-credits"
+msgstr "Übersetzerangaben"
+
+#: src/app.vala:84
+msgid "Medical Disclaimer"
+msgstr "Medizinischer Haftungsausschluss"
+
+#: src/app.vala:85
+msgid ""
+"Bloom is a wellness tracker intended for personal awareness only. It is not "
+"a medical application and should not be used as a method of contraception or "
+"for medical diagnosis. The predictions provided are estimates based on "
+"historical data and should not replace professional medical advice."
+msgstr ""
+"Bloom ist ein Wellness-Tracker, der ausschließlich zur persönlichen "
+"Bewusstseinsbildung gedacht ist. Es ist keine medizinische Anwendung und "
+"sollte nicht als Verhütungsmethode oder zur medizinischen Diagnose verwendet "
+"werden. Die bereitgestellten Vorhersagen sind Schätzungen auf der Grundlage "
+"historischer Daten und sollten professionellen medizinischen Rat nicht "
+"ersetzen."
+
+#: src/app.vala:147 src/app.vala:150
+msgid "Period Approaching"
+msgstr "Die Periode steht bevor"
+
+#: src/app.vala:148
+msgid "Your period is due in 2 days."
+msgstr "Deine Periode wird in 2 Tagen fällig."
+
+#: src/app.vala:151
+msgid "Your period is due tomorrow."
+msgstr "Deine Periode sollte morgen einsetzen."
+
+#: src/app.vala:153
+msgid "Period Expected Today"
+msgstr "Heute erwartete Periode"
+
+#: src/app.vala:154
+msgid "Your period is predicted to start today."
+msgstr "Deine Periode wird voraussichtlich heute einsetzen."
+
+#: src/cycle_engine.vala:388 src/window.vala:532
+msgid "Very Regular"
+msgstr "Sehr regelmäßig"
+
+#: src/cycle_engine.vala:390 src/window.vala:535
+msgid "Regular"
+msgstr "Regelmäßig"
+
+#: src/cycle_engine.vala:392 src/window.vala:537
+msgid "Irregular"
+msgstr "Unregelmäßig"
+
+#: src/day_dialog.vala:65
+msgid "Clear this day?"
+msgstr "Diesen Tag löschen ?"
+
+#: src/day_dialog.vala:66
+msgid "This will permanently erase all data logged for this date."
+msgstr ""
+"Dadurch werden alle für diesen Tag aufgezeichneten Daten dauerhaft gelöscht."
+
+#: src/day_dialog.vala:69 src/preferences.vala:169 src/window.vala:872
+msgid "Cancel"
+msgstr "Stornieren"
+
+#: src/day_dialog.vala:70
+msgid "Clear"
+msgstr "Löschen"
+
+#: src/preferences.vala:97
+msgid "Save CSV File"
+msgstr "CSV-Datei speichern"
+
+#: src/preferences.vala:108
+msgid "Export Successful"
+msgstr "Export erfolgreich"
+
+#: src/preferences.vala:109
+msgid "Your data has been saved."
+msgstr "Deine Daten wurden gespeichert."
+
+#: src/preferences.vala:111 src/preferences.vala:147 src/preferences.vala:183
+msgid "OK"
+msgstr "OK"
+
+#: src/preferences.vala:123
+msgid "Import CSV File"
+msgstr "CSV-Datei importieren"
+
+#: src/preferences.vala:127
+msgid "CSV Files"
+msgstr "CSV-Dateien"
+
+#: src/preferences.vala:144
+msgid "Import Successful"
+msgstr "Import erfolgreich"
+
+#: src/preferences.vala:144
+msgid "Import Failed"
+msgstr "Import fehlgeschlagen"
+
+#: src/preferences.vala:145
+msgid "Your data has been imported."
+msgstr "Deine Daten wurden importiert."
+
+#: src/preferences.vala:165
+msgid "Delete All Data?"
+msgstr "Alle Daten löschen?"
+
+#: src/preferences.vala:166
+msgid ""
+"This will permanently erase all your logged cycles and symptoms. This action "
+"cannot be undone."
+msgstr ""
+"Dadurch werden alle Deine aufgezeichneten Zyklen und Symptome dauerhaft "
+"gelöscht. Diese Aktion kann nicht rückgängig gemacht werden."
+
+#: src/preferences.vala:170 src/window.vala:873
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/preferences.vala:180
+msgid "Data Deleted"
+msgstr "Daten gelöscht"
+
+#: src/preferences.vala:181
+msgid "All your data has been successfully removed."
+msgstr "Alle Deine Daten wurden erfolgreich entfernt."
+
+#: src/pregnancy_engine.vala:45
+msgid "Not started"
+msgstr "Nicht begonnen"
+
+#: src/pregnancy_engine.vala:46
+msgid "First Trimester"
+msgstr "Erstes Trimester"
+
+#: src/pregnancy_engine.vala:47
+msgid "Second Trimester"
+msgstr "Zweites Trimester"
+
+#: src/pregnancy_engine.vala:48
+msgid "Third Trimester"
+msgstr "Drittes Trimester"
+
+#: src/pregnancy_engine.vala:50
+msgid "Post-term"
+msgstr "Nachfrist"
+
+#: src/shortcuts-dialog.blp:6
+msgid "Application"
+msgstr "Anwendung"
+
+#: src/shortcuts-dialog.blp:22
+msgid "Navigation"
+msgstr "Navigation"
+
+#: src/shortcuts-dialog.blp:64
+msgid "Search Notes"
+msgstr "Notizen durchsuchen"
+
+#: src/window.vala:188
+msgid "Please log a period on the calendar first to calculate a due date."
+msgstr ""
+"Bitte trage zunächst einen Zeitraum in den Kalender ein, um einen "
+"Fälligkeitstermin zu berechnen."
+
+#: src/window.vala:213
+msgid "Select the first day of your last menstrual period:"
+msgstr "Wähle den ersten Tag Deiner letzten Menstruation aus:"
+
+#: src/window.vala:222
+msgid "Save Changes"
+msgstr "Änderungen speichern"
+
+#: src/window.vala:252
+msgid "Select the date the pregnancy ended:"
+msgstr "Wähle das Datum aus, an dem die Schwangerschaft endete:"
+
+#: src/window.vala:270
+msgid "End date cannot be in the future."
+msgstr "Das Enddatum darf nicht in der Zukunft liegen."
+
+#: src/window.vala:281
+msgid "Pregnancy marked as ended."
+msgstr "Die Schwangerschaft wurde als beendet markiert."
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Sun"
+msgstr "Son"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Mon"
+msgstr "Mo"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Tues"
+msgstr "Di"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Wed"
+msgstr "Mi"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Thu"
+msgstr "Do"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Fri"
+msgstr "Fr"
+
+#: src/window.vala:341 src/window.vala:343
+msgid "Sat"
+msgstr "Sa"
+
+#: src/window.vala:406
+msgid "Predicted Period"
+msgstr "Prognostizierter Zeitraum"
+
+#: src/window.vala:411
+msgid "Predicted Ovulation"
+msgstr "Voraussichtlicher Eisprung"
+
+#: src/window.vala:416
+msgid "Pregnancy Ended"
+msgstr "Die Schwangerschaft wurde beendet"
+
+#: src/window.vala:421
+msgid "Today"
+msgstr "Heute"
+
+#: src/window.vala:454
+msgid "Currently Pregnant"
+msgstr "Derzeit schwanger"
+
+#: src/window.vala:455
+msgid "Tracking paused"
+msgstr "Verfolgung angehalten"
+
+#: src/window.vala:463
+msgid "No data logged yet"
+msgstr "Noch keine Daten registriert"
+
+#: src/window.vala:464
+msgid "Log your first period to see predictions"
+msgstr "Trage Deine erste Periode ein, um Prognosen zu sehen"
+
+#: src/window.vala:472 src/window.vala:696
+msgid "Menstruation"
+msgstr "Menstruation"
+
+#: src/window.vala:491
+msgid "Expected. Log it when it starts."
+msgstr "Das war zu erwarten. Protokolliere es, sobald es losgeht."
+
+#: src/window.vala:493
+msgid "Expected today"
+msgstr "Wird heute erwartet"
+
+#: src/window.vala:498
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: src/window.vala:546 src/window.vala:547 src/window.vala:548
+#: src/window.vala:549 src/window.vala:550 src/window.vala:551
+msgid "No data yet"
+msgstr "Noch keine Daten"
+
+#: src/window.vala:552
+msgid "0"
+msgstr "0"
+
+#: src/window.vala:575
+msgid "No matching notes"
+msgstr "Keine passenden Notizen"
+
+#: src/window.vala:576
+msgid "Try a different search term."
+msgstr "Versuche es mit einem anderen Suchbegriff."
+
+#: src/window.vala:625
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: src/window.vala:634
+msgid "Changes reverted"
+msgstr "Änderungen rückgängig gemacht"
+
+#: src/window.vala:698
+msgid "Follicular"
+msgstr "Follikulär"
+
+#: src/window.vala:702
+msgid "Luteal"
+msgstr "Lutealphase"
+
+#: src/window.vala:827
+msgid "Today!"
+msgstr "Heute!"
+
+#: src/window.vala:863
+msgid "Delete this record"
+msgstr "Diesen Datensatz löschen"
+
+#: src/window.vala:869
+msgid "Delete Pregnancy Record?"
+msgstr "Schwangerschaftsdatensatz löschen?"
+
+#: src/window.vala:870
+msgid "This will permanently remove this record from your history."
+msgstr "Dadurch wird dieser Eintrag dauerhaft aus Deinem Verlauf gelöscht."
+
+#: src/window.vala:884
+msgid "Record deleted."
+msgstr "Datensatz gelöscht."
+
+#: src/window.vala:916
+msgid "Tenderness"
+msgstr "Zärtlichkeit"
+
+#: src/window.vala:917
+msgid "Mood"
+msgstr "Stimmung"
+
+#: src/window.vala:979
+msgid "M"
+msgstr "M"
+
+#: src/window.vala:979
+msgid "F"
+msgstr "F"
+
+#: src/window.vala:979
+msgid "O"
+msgstr "O"
+
+#: src/window.vala:979
+msgid "L"
+msgstr "L"
