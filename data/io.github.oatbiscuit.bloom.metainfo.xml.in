@@ -84,13 +84,10 @@
   </screenshots>
 
   <releases>
-      <release version="1.4.0" date="2027-01-01">
+      <release version="1.4.1" date="2027-01-02">
         <description translate="no">
           <ul>
-            <li>Added a quick add today button and shortcut, so a user can quickly add today's period day, using Ctrl+N or the button.</li>
-            <li>Added German translations. Danke Schon mondstern.</li>
-            <li>Added colour gradient to flow insights for the different levels of flow (spotting, light, medium, heavy) defaults to medium if flow not selected.</li>
-            <li>Added translation instructions to the README file.</li>
+            <li>Fixed bundled translations not appearing when installed from a single-file Flatpak bundle.</li>
           </ul>
         </description>
       </release>
